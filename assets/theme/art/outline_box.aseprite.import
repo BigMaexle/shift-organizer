@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://be4ks3e5lgvne"
+path="res://.godot/imported/outline_box.aseprite-061ae45e229c1f9915d97634db842c1d.res"
+
+[deps]
+
+source_file="res://UI/theme/art/outline_box.aseprite"
+dest_files=["res://.godot/imported/outline_box.aseprite-061ae45e229c1f9915d97634db842c1d.res"]
+
+[params]
+

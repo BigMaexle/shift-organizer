@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://pgdr3hnbs878"
+path="res://.godot/imported/tick.aseprite-e937f0d35c1699e838161e1607187df3.res"
+
+[deps]
+
+source_file="res://UI/theme/art/tick.aseprite"
+dest_files=["res://.godot/imported/tick.aseprite-e937f0d35c1699e838161e1607187df3.res"]
+
+[params]
+

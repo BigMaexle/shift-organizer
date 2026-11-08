@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://dsnsndly51h5k"
+path="res://.godot/imported/slider_button.aseprite-a59546181e3c68366af7a86434d4077a.res"
+
+[deps]
+
+source_file="res://UI/theme/art/slider_button.aseprite"
+dest_files=["res://.godot/imported/slider_button.aseprite-a59546181e3c68366af7a86434d4077a.res"]
+
+[params]
+

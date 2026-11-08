@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://d06s270otgngq"
+path="res://.godot/imported/label_pressed.aseprite-718796de2ebc8a5a27e9ece2ebd8baf9.res"
+
+[deps]
+
+source_file="res://UI/theme/art/label_pressed.aseprite"
+dest_files=["res://.godot/imported/label_pressed.aseprite-718796de2ebc8a5a27e9ece2ebd8baf9.res"]
+
+[params]
+

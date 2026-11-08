@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://yyiiknau5moh"
+path="res://.godot/imported/box_transparent.aseprite-c07766b2ca59c6b2757c4a2cb02a1d49.res"
+
+[deps]
+
+source_file="res://UI/theme/art/box_transparent.aseprite"
+dest_files=["res://.godot/imported/box_transparent.aseprite-c07766b2ca59c6b2757c4a2cb02a1d49.res"]
+
+[params]
+

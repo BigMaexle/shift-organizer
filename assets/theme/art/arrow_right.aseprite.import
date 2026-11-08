@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://daaceqchtv8gl"
+path="res://.godot/imported/arrow_right.aseprite-162bab3ca03201918f311114f20ebfef.res"
+
+[deps]
+
+source_file="res://UI/theme/art/arrow_right.aseprite"
+dest_files=["res://.godot/imported/arrow_right.aseprite-162bab3ca03201918f311114f20ebfef.res"]
+
+[params]
+

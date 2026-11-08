@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://dbs31v37ac0m1"
+path="res://.godot/imported/label_selected_red.aseprite-b850698b50172dfef0bffa77156bcd3f.res"
+
+[deps]
+
+source_file="res://UI/theme/art/label_selected_red.aseprite"
+dest_files=["res://.godot/imported/label_selected_red.aseprite-b850698b50172dfef0bffa77156bcd3f.res"]
+
+[params]
+

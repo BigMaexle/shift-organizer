@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://daweims6c10b5"
+path="res://.godot/imported/box_red_white.aseprite-db9560aed843780a31b78e38fd034a1d.res"
+
+[deps]
+
+source_file="res://UI/theme/art/box_red_white.aseprite"
+dest_files=["res://.godot/imported/box_red_white.aseprite-db9560aed843780a31b78e38fd034a1d.res"]
+
+[params]
+

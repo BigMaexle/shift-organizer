@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://c3habelrjkw27"]
+
+[ext_resource type="Texture2D" uid="uid://cqsvffut0meix" path="res://UI/theme/art/label_pressed.png" id="1_rjl42"]
+
+[resource]
+texture = ExtResource("1_rjl42")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0

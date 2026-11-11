@@ -5,6 +5,8 @@ extends Control
 @onready var next_day_button: Button = %NextDayButton
 @onready var staff_card_holder: StaffCardHolder = $StaffCardHolder
 @onready var calendar_panel: CalendarPanel = %CalenderPanel
+@onready var money_amount: Label = %MoneyAmount
+
 
 
 
@@ -13,7 +15,11 @@ func _ready() -> void:
 	next_day_button.pressed.connect(_on_next_day_pressed)
 	staff_card_holder.connect("staff_card_dropped",_on_staff_card_dropped)
 	calendar_panel.connect("staff_returned",_on_staff_returned)
+	GameState.get_or_create_state().cash_changed.connect(_update_money_label)
+	_update_money_label()
 	_update_day_label()
+	
+
 	
 func _on_staff_returned(staff:Staff):
 	staff_card_holder.add_staff(staff)
@@ -36,3 +42,9 @@ func _on_next_day_pressed() -> void:
 
 func _update_day_label() -> void:
 	day_label.text = "Day %d - Morning" % GameState.get_current_day()
+func _update_money_label() -> void:
+	money_amount.text = "%3d $"%GameState.get_cash()
+
+
+func _on_hire_employee_button_pressed() -> void:
+	pass # Replace with function body.

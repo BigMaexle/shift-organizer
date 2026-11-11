@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dsemk8p37tibd"]
+
+[ext_resource type="Script" uid="uid://eqy4ciygxdi8" path="res://scenes/game/desktop/desktop.gd" id="1_inbna"]
+[ext_resource type="PackedScene" uid="uid://uo5ltkph378j" path="res://scenes/game/desktop/ShiftOrganizer/calender_panel.tscn" id="2_66xxs"]
+[ext_resource type="PackedScene" uid="uid://cl8srydh513c" path="res://scenes/game/Staff/StaffHolder/staff_holder.tscn" id="3_jt6od"]
+
+[node name="Desktop" type="Control" unique_id=485172167]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_inbna")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=323185786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1035030168]
+layout_mode = 2
+
+[node name="TitleContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=271709455]
+layout_mode = 2
+
+[node name="DayLabel" type="Label" parent="MarginContainer/VBoxContainer/TitleContainer" unique_id=429512387]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Day 1 - Morning"
+
+[node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer/TitleContainer" unique_id=511717061]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Balance:"
+horizontal_alignment = 2
+
+[node name="MoneyAmount" type="Label" parent="MarginContainer/VBoxContainer/TitleContainer" unique_id=279830756]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+offset_transform_enabled = true
+text = "50$"
+horizontal_alignment = 2
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1582626401]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CalenderPanel" parent="MarginContainer/VBoxContainer/Control" unique_id=1051746464 instance=ExtResource("2_66xxs")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 71.0
+offset_right = 304.0
+offset_bottom = 221.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1868230344]
+layout_mode = 2
+
+[node name="HireEmployeeButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=455020275]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hire Employee"
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=930426430]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NextDayButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2016744196]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Next Day"
+
+[node name="StaffCardHolder" parent="." unique_id=1147218870 instance=ExtResource("3_jt6od")]
+layout_mode = 1
+offset_left = 132.0
+offset_top = 253.0
+offset_right = -148.0
+offset_bottom = -17.0

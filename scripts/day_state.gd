@@ -9,11 +9,25 @@ enum Phase { PLANNING, SETTLED }
 @export var revenue: int = 0
 @export var wage_cost: int = 0
 
+
 func get_assignment_for_slot(slot_index: int) -> ShiftAssignment:
 	for assignment in assignments:
 		if assignment.slot_index == slot_index:
 			return assignment
 	return null
+	
+func get_revenue_for_day() -> int:
+	return 50
+	
+func calculate_balance(employees: Array[Staff]):
+	print("Abrechnung:")
+	var revenue: int = get_revenue_for_day()
+	var costs: int = employees.size() * 20
+	
+	var balance: int = revenue - costs
+	print("Tagesbilanz: %3d $"%balance)
+	
+	return balance
 
 func set_assignment(assignment: ShiftAssignment) -> void:
 	remove_assignment_from_slot(assignment.slot_index)

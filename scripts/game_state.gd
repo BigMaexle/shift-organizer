@@ -81,9 +81,10 @@ static func reset() -> void:
 	
 	##indivduell
 	
+	game_state.cash = 0
 	game_state.current_day = 1
 	game_state.current_day_state = DayState.new()
-	game_state.employess = []
+	game_state.employees = []
 	
 	
 	GlobalState.save()
@@ -104,6 +105,13 @@ static func get_current_day_state() -> DayState:
 
 static func advance_day() -> void:
 	var game_state := get_or_create_state()
+	var day_state := get_current_day_state()
+	
+	if day_state.phase != day_state.Phase.SETTLED:
+		set_cash(game_state.cash + day_state.calculate_balance(game_state.employees))
+		day_state.phase = day_state.Phase.SETTLED
+		
+	
 	game_state.current_day += 1
 	game_state.current_day_state = DayState.new()
 	GlobalState.save()
@@ -111,12 +119,30 @@ static func advance_day() -> void:
 #endregion
 
 #region Staff
-@export var employess: Array[Staff] = []
+@export var employees: Array[Staff] = []
 
 static func get_staff_list() -> Array:
-	return get_or_create_state().employess
+	return get_or_create_state().employees
 	
 static func add_staff(emp: Staff) -> void:
 	var game_state := get_or_create_state()
-	game_state.employess.append(emp)
+	game_state.employees.append(emp)
 	GlobalState.save()
+#endregion
+
+#region Cash
+signal cash_changed
+@export var cash: int = 0
+
+static func get_cash() -> int:
+	return get_or_create_state().cash
+
+static func set_cash(value: int) -> void:
+	var game_state := get_or_create_state()
+	if game_state.cash == value:
+		return
+	game_state.cash = value
+	game_state.cash_changed.emit(value)
+	GlobalState.save()
+
+#endregion

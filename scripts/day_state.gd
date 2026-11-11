@@ -20,12 +20,10 @@ func get_revenue_for_day() -> int:
 	return 70
 	
 func calculate_balance(employees: Array[Staff]):
-	print("Abrechnung:")
 	var revenue: int = get_revenue_for_day()
 	var costs: int = employees.size() * 20
 	
 	var balance: int = revenue - costs
-	print("Tagesbilanz: %3d $"%balance)
 	
 	return balance
 

@@ -30,10 +30,6 @@ func _on_staff_card_dropped(staff: Staff,drop_position:Vector2):
 	var success = calendar_panel.try_assign_staff_at(staff, drop_position)
 	staff_card_holder.card_on_valid_pos_dropped(success)
 		
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("DEBUG_ADD_DUMMYSHIFT"):
-		var test_joe:Staff = load("res://scenes/game/Staff/employees/joe_average/JoeAverage.tres")
-		hire_staff(test_joe)
 
 func hire_staff(new_staff:Staff):
 	staff_card_holder.add_staff(new_staff)

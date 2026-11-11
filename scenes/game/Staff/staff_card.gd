@@ -40,6 +40,7 @@ func _process(delta: float) -> void:
 
 func _on_drag_area_button_down() -> void:
 	dragged =  true
+	offset_transform_scale = Vector2.ONE * 1.3
 	offset = get_global_mouse_position() - global_position
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
@@ -52,5 +53,6 @@ func move_back_to_place():
 func _on_drag_area_button_up() -> void:
 	if dragged:
 		dragged = false
+		offset_transform_scale = Vector2.ONE
 		mouse_filter = Control.MOUSE_FILTER_STOP
 	pass # Replace with function body.

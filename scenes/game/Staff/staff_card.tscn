@@ -12,6 +12,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 50.0
 offset_bottom = 80.0
+offset_transform_enabled = true
 script = ExtResource("1_hce3s")
 employee = ExtResource("2_g3we2")
 

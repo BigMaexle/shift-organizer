@@ -19,13 +19,11 @@ func get_assignment_for_slot(slot_index: int) -> ShiftAssignment:
 func get_revenue_for_day() -> int:
 	return 70
 	
-func calculate_balance(employees: Array[Staff]):
-	var revenue: int = get_revenue_for_day()
-	var costs: int = employees.size() * 20
-	
-	var balance: int = revenue - costs
-	
-	return balance
+func get_wage_cost(employees: Array[Staff]) -> int:
+	return employees.size() * 20
+
+func calculate_balance(employees: Array[Staff]) -> int:
+	return get_revenue_for_day() - get_wage_cost(employees)
 
 func set_assignment(assignment: ShiftAssignment) -> void:
 	remove_assignment_from_slot(assignment.slot_index)

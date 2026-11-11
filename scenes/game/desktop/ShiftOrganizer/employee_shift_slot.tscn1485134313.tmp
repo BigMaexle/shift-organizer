@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://ofo544akgb6j"]
+
+[ext_resource type="Texture2D" uid="uid://8c6cn7y5ics0" path="res://icon.svg" id="1_i2u4b"]
+[ext_resource type="Script" uid="uid://0sjo6pj87pjr" path="res://scenes/game/desktop/ShiftOrganizer/employee_shift_slot.gd" id="1_p833i"]
+[ext_resource type="StyleBox" uid="uid://3djl3vkmbrol" path="res://assets/theme/art/red_button.tres" id="2_v62dl"]
+
+[node name="EmployeeShiftSlot" type="HBoxContainer" unique_id=426364791]
+offset_right = 300.0
+offset_bottom = 30.0
+size_flags_horizontal = 4
+script = ExtResource("1_p833i")
+
+[node name="EmployeePictureMargin" type="MarginContainer" parent="." unique_id=1830567434]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="Employeepicture" type="TextureRect" parent="EmployeePictureMargin" unique_id=518717911]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+texture = ExtResource("1_i2u4b")
+expand_mode = 1
+
+[node name="Calender" type="MarginContainer" parent="." unique_id=159266962]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 10
+
+[node name="Panel" type="PanelContainer" parent="Calender" unique_id=2003126059]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimeSlot" type="Panel" parent="Calender/Panel" unique_id=1402682396]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 10)
+custom_maximum_size = Vector2(50, 10)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = ExtResource("2_v62dl")
+
+[connection signal="gui_input" from="Calender/Panel/TimeSlot" to="." method="_on_panel_gui_input"]

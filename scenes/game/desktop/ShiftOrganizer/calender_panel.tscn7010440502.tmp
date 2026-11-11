@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://uo5ltkph378j"]
+
+[ext_resource type="Script" uid="uid://c1obauubawpps" path="res://scenes/game/desktop/ShiftOrganizer/calender_panel.gd" id="1_7ravs"]
+[ext_resource type="Texture2D" uid="uid://br4ophsu1hnti" path="res://scenes/game/desktop/ShiftOrganizer/timeticks.png" id="2_g135p"]
+
+[node name="CalenderPanel" type="Control" unique_id=1051746464]
+custom_minimum_size = Vector2(300, 300)
+custom_maximum_size = Vector2(300, 300)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 300.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_7ravs")
+
+[node name="SurfaceLayer" type="VBoxContainer" parent="." unique_id=1173925114]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Spacer" type="Control" parent="SurfaceLayer" unique_id=1986743871]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="ShiftLayer" type="VBoxContainer" parent="SurfaceLayer" unique_id=348054042]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+alignment = 1
+
+[node name="TimeTicks" type="TextureRect" parent="." unique_id=826047817]
+layout_mode = 0
+offset_left = -21.0
+offset_top = 2.0
+offset_right = 279.0
+offset_bottom = 302.0
+mouse_filter = 2
+texture = ExtResource("2_g135p")

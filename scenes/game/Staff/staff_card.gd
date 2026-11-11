@@ -1,0 +1,55 @@
+class_name StaffCard
+extends Control
+
+@export var employee: Staff
+
+@onready var profile_picture: Sprite2D = %ProfilePicture
+@onready var employee_name: Label = %Name
+
+signal is_being_dragged
+signal stop_being_dragged
+
+var dragged: bool = false:
+	set(new_value):
+		dragged = new_value
+		if dragged:
+			emit_signal("is_being_dragged",self)
+		else:
+			emit_signal("stop_being_dragged")
+	get:
+		return dragged
+var offset: Vector2
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	if employee == null:
+			return
+
+	employee_name.text = employee.name
+	profile_picture.texture = employee.profile_picture
+
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if dragged:
+		global_position = get_global_mouse_position() - offset
+
+
+func _on_drag_area_button_down() -> void:
+	dragged =  true
+	offset = get_global_mouse_position() - global_position
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
+func move_back_to_place():
+	position = Vector2.ZERO
+	
+
+
+
+func _on_drag_area_button_up() -> void:
+	if dragged:
+		dragged = false
+		mouse_filter = Control.MOUSE_FILTER_STOP
+	pass # Replace with function body.

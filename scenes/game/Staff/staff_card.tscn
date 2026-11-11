@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://ba7rpm8kxe406"]
+
+[ext_resource type="Script" uid="uid://bo5wuen4f6ypv" path="res://scenes/game/Staff/staff_card.gd" id="1_hce3s"]
+[ext_resource type="Texture2D" uid="uid://non0pqm1vvdt" path="res://scenes/game/Staff/StaffCard.png" id="1_irmt7"]
+[ext_resource type="Resource" uid="uid://bngqdqwnwcbrf" path="res://scenes/game/Staff/employees/joe_average/JoeAverage.tres" id="2_g3we2"]
+[ext_resource type="Texture2D" uid="uid://cemes0o3mu3i1" path="res://scenes/game/Staff/StaffPotraits/empty_picture.png" id="4_s4kmc"]
+
+[node name="StaffCard" type="Control" unique_id=1262310252]
+custom_minimum_size = Vector2(50, 80)
+custom_maximum_size = Vector2(50, 80)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 50.0
+offset_bottom = 80.0
+script = ExtResource("1_hce3s")
+employee = ExtResource("2_g3we2")
+
+[node name="DragArea" type="Button" parent="." unique_id=1612541657]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=378222940]
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 50.0
+mouse_filter = 2
+texture = ExtResource("1_irmt7")
+stretch_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1248465490]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=350879565]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer" unique_id=578289924]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ProfilePicture" type="Sprite2D" parent="MarginContainer/VBoxContainer" unique_id=1280694798]
+unique_name_in_owner = true
+position = Vector2(20, 21)
+texture = ExtResource("4_s4kmc")
+
+[node name="Name" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1631482257]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 20)
+custom_maximum_size = Vector2(40, 20)
+layout_mode = 2
+text = "Name"
+horizontal_alignment = 1
+autowrap_mode = 1
+
+[connection signal="button_down" from="DragArea" to="." method="_on_drag_area_button_down"]
+[connection signal="button_up" from="DragArea" to="." method="_on_drag_area_button_up"]

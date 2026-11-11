@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://ofo544akgb6j"]
+
+[ext_resource type="Script" uid="uid://0sjo6pj87pjr" path="res://scenes/game/desktop/ShiftOrganizer/shift_panel.gd" id="1_oud1d"]
+[ext_resource type="Texture2D" uid="uid://cemes0o3mu3i1" path="res://scenes/game/Staff/StaffPotraits/empty_picture.png" id="2_oud1d"]
+[ext_resource type="StyleBox" uid="uid://3djl3vkmbrol" path="res://assets/theme/art/red_button.tres" id="3_i5evq"]
+
+[node name="ShiftPanel" type="HBoxContainer" unique_id=426364791]
+custom_minimum_size = Vector2(0, 30)
+offset_right = 300.0
+offset_bottom = 30.0
+size_flags_horizontal = 3
+script = ExtResource("1_oud1d")
+empty_picture = ExtResource("2_oud1d")
+drag_color = Color(1, 0.9137255, 0.88235295, 0.6901961)
+
+[node name="EmployeePictureMargin" type="MarginContainer" parent="." unique_id=1830567434]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="Employeepicture" type="TextureRect" parent="EmployeePictureMargin" unique_id=518717911]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+texture = ExtResource("2_oud1d")
+expand_mode = 1
+
+[node name="Calender" type="MarginContainer" parent="." unique_id=159266962]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 7
+
+[node name="Panel" type="PanelContainer" parent="Calender" unique_id=2003126059]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Boundary" type="Control" parent="Calender/Panel" unique_id=1501358864]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TimeSlot" type="Panel" parent="Calender/Panel/Boundary" unique_id=1402682396]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+custom_maximum_size = Vector2(-1, 12)
+layout_mode = 0
+offset_left = 102.0
+offset_right = 152.0
+offset_bottom = 5.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("3_i5evq")
+
+[connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="gui_input" from="Calender/Panel/Boundary/TimeSlot" to="." method="_on_panel_gui_input"]

@@ -77,4 +77,36 @@ static func reset() -> void:
 	game_state.checkpoint_level_path = ""
 	game_state.play_time = 0
 	game_state.total_time = 0
+	
+	##indivduell
+	
+	game_state.current_day = 1
+	game_state.employess = []
+	
+	
+	GlobalState.save()
+	
+#region Day
+	
+@export var current_day: int = 1
+
+static func get_current_day() -> int:
+	return get_or_create_state().current_day
+
+static func advance_day() -> void:
+	var game_state := get_or_create_state()
+	game_state.current_day += 1
+	GlobalState.save()
+	
+#endregion
+
+#region Staff
+@export var employess: Array[Staff] = []
+
+static func get_staff_list() -> Array:
+	return get_or_create_state().employess
+	
+static func add_staff(emp: Staff) -> void:
+	var game_state := get_or_create_state()
+	game_state.employess.append(emp)
 	GlobalState.save()

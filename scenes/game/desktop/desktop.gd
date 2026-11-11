@@ -2,12 +2,35 @@ extends Control
 
 @onready var day_label: Label = %DayLabel
 @onready var next_day_button: Button = %NextDayButton
+@onready var staff_card_holder: StaffCardHolder = $StaffCardHolder
+@onready var calendar_panel: CalendarPanel = %CalenderPanel
 
-# Called when the node enters the scene tree for the first time.
+
+
 func _ready() -> void:
-	pass # Replace with function body.
+	next_day_button.pressed.connect(_on_next_day_pressed)
+	staff_card_holder.connect("staff_card_dropped",_on_staff_card_dropped)
+	calendar_panel.connect("staff_returned",_on_staff_returned)
+	_update_day_label()
+	
+func _on_staff_returned(staff:Staff):
+	staff_card_holder.add_staff(staff)
+	
+func _on_staff_card_dropped(staff: Staff,drop_position:Vector2):
+	var success = calendar_panel.try_assign_staff_at(staff, drop_position)
+	staff_card_holder.card_on_valid_pos_dropped(success)
+		
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("DEBUG_ADD_DUMMYSHIFT"):
+		var test_joe:Staff = load("res://scenes/game/Staff/employees/joe_average/JoeAverage.tres")
+		hire_staff(test_joe)
 
+func hire_staff(new_staff:Staff):
+	staff_card_holder.add_staff(new_staff)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_next_day_pressed() -> void:
+	GameState.advance_day()
+	_update_day_label()
+
+func _update_day_label() -> void:
+	day_label.text = "Day %d - Morning" % GameState.get_current_day()

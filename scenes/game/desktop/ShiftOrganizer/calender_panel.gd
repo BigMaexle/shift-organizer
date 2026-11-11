@@ -10,6 +10,7 @@ var panel_size_x: int = 255 #### HARDCODED TO SHIFTPANELLAYOUT - HARDCODED, DONT
 signal staff_returned(staff:Staff)
 
 var shiftpanels: Array[ShiftPanel]
+var day_state: DayState
 
 ## Minutes after midnight. The visible calendar initially spans 06:00–18:00.
 @export_range(0, 1439) var earliest_time: int = 6 * 60
@@ -30,8 +31,25 @@ func _ready() -> void:
 		new_shift.shift_moved.connect(_on_shift_panel_moved.bind(new_shift))
 		new_shift.employee_freed.connect(return_freed_staff_to_desktop.bind(new_shift))
 		shiftpanels.append(new_shift)
+		new_shift.set_meta("slot_index", i)
 	
-	pass # Replace with function body.
+	if day_state:
+		_render_day_state()
+
+func set_day_state(value: DayState) -> void:
+	day_state = value
+	if is_node_ready():
+		_render_day_state()
+
+func _render_day_state() -> void:
+	for shift_panel in shiftpanels:
+		var slot_index: int = shift_panel.get_meta("slot_index")
+		var assignment := day_state.get_assignment_for_slot(slot_index)
+		if assignment:
+			shift_panel.set_assignment(assignment, timespan_to_x(assignment.duration_minutes))
+			shift_panel.set_shift_position(time_to_x(assignment.start_time_minutes))
+		else:
+			shift_panel.clear_assignment()
 
 func try_assign_staff_at(staff:Staff,drop_position:Vector2):
 	for shift_panel in shiftpanels:
@@ -41,7 +59,12 @@ func try_assign_staff_at(staff:Staff,drop_position:Vector2):
 	return false
 	
 func return_freed_staff_to_desktop(staff:Staff,shiftpanel:ShiftPanel):
+	if day_state:
+		day_state.remove_assignment_from_slot(shiftpanel.get_meta("slot_index"))
+		GlobalState.save()
 	staff_returned.emit(staff)
+	
+#region utils
 
 func time_to_x(time_minutes: int) -> float:
 	var time_range := float(latest_time - earliest_time)
@@ -78,15 +101,30 @@ func format_minutes_as_time(time_minutes: int) -> String:
 	var minutes := posmod(time_minutes, 60)
 	return "%02d:%02d" % [hours, minutes]
 
+#endregion
 
 func _on_shift_panel_moved(new_x: float, shift_panel: ShiftPanel) -> void:
 	var new_start_time := snap_time(x_to_time(new_x))
 	var snapped_x := time_to_x(new_start_time)
 	shift_panel.set_shift_position(snapped_x)
+	if day_state and shift_panel.assignment:
+		shift_panel.assignment.start_time_minutes = new_start_time
+		GlobalState.save()
 	shift_time_changed.emit(shift_panel, new_start_time)
 	print("new start Time: %s" % format_minutes_as_time(new_start_time))
 
 func add_employee_to_shift_panel(employee:Staff,shiftpanel:ShiftPanel):
-	shiftpanel.set_employee(employee,timespan_to_x(employee.shift_length))
-	shiftpanel.set_shift_position(0)
+	if day_state == null:
+		return
+	if shiftpanel.employee:
+		shiftpanel.free_employee_from_slot()
+	var assignment := ShiftAssignment.new()
+	assignment.slot_index = shiftpanel.get_meta("slot_index")
+	assignment.staff = employee
+	assignment.start_time_minutes = earliest_time
+	assignment.duration_minutes = employee.preffered_shift_length
+	day_state.set_assignment(assignment)
+	shiftpanel.set_assignment(assignment, timespan_to_x(assignment.duration_minutes))
+	shiftpanel.set_shift_position(time_to_x(assignment.start_time_minutes))
+	GlobalState.save()
 	

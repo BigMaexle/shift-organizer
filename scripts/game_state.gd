@@ -10,6 +10,7 @@ const FILE_PATH = "res://scripts/game_state.gd"
 @export var total_games_played : int
 @export var play_time : int
 @export var total_time : int
+@export var current_day_state: DayState
 
 static func get_level_state(level_state_key : String) -> LevelState:
 	level_state_key = ResourceUID.ensure_path(level_state_key)
@@ -30,13 +31,13 @@ static func has_game_state() -> bool:
 
 static func get_or_create_state() -> GameState:
 	return GlobalState.get_or_create_state(STATE_NAME, FILE_PATH)
-
+	
 static func get_current_level_path() -> String:
 	if not has_game_state(): 
 		return ""
 	var game_state := get_or_create_state()
 	return game_state.current_level_path
-
+	
 static func get_checkpoint_level_path() -> String:
 	if not has_game_state(): 
 		return ""
@@ -81,6 +82,7 @@ static func reset() -> void:
 	##indivduell
 	
 	game_state.current_day = 1
+	game_state.current_day_state = DayState.new()
 	game_state.employess = []
 	
 	
@@ -93,9 +95,17 @@ static func reset() -> void:
 static func get_current_day() -> int:
 	return get_or_create_state().current_day
 
+static func get_current_day_state() -> DayState:
+	var game_state := get_or_create_state()
+	if game_state.current_day_state == null:
+		game_state.current_day_state = DayState.new()
+		GlobalState.save()
+	return game_state.current_day_state
+
 static func advance_day() -> void:
 	var game_state := get_or_create_state()
 	game_state.current_day += 1
+	game_state.current_day_state = DayState.new()
 	GlobalState.save()
 	
 #endregion

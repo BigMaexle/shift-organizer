@@ -1,3 +1,4 @@
+class_name Desktop
 extends Control
 
 @onready var day_label: Label = %DayLabel
@@ -8,6 +9,7 @@ extends Control
 
 
 func _ready() -> void:
+	calendar_panel.set_day_state(GameState.get_current_day_state())
 	next_day_button.pressed.connect(_on_next_day_pressed)
 	staff_card_holder.connect("staff_card_dropped",_on_staff_card_dropped)
 	calendar_panel.connect("staff_returned",_on_staff_returned)

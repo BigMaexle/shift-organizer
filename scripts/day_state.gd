@@ -8,3 +8,18 @@ enum Phase { PLANNING, SETTLED }
 @export var assignments: Array[ShiftAssignment] = []
 @export var revenue: int = 0
 @export var wage_cost: int = 0
+
+func get_assignment_for_slot(slot_index: int) -> ShiftAssignment:
+	for assignment in assignments:
+		if assignment.slot_index == slot_index:
+			return assignment
+	return null
+
+func set_assignment(assignment: ShiftAssignment) -> void:
+	remove_assignment_from_slot(assignment.slot_index)
+	assignments.append(assignment)
+
+func remove_assignment_from_slot(slot_index: int) -> void:
+	for i in range(assignments.size() - 1, -1, -1):
+		if assignments[i].slot_index == slot_index:
+			assignments.remove_at(i)

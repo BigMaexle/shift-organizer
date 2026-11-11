@@ -5,6 +5,7 @@ signal shift_moved(new_x:float)
 signal employee_freed(staff:Staff)
 
 var employee: Staff = null
+var assignment: ShiftAssignment
 var shift_size: int
 
 var slot_dragged: bool = false
@@ -32,14 +33,18 @@ func _ready() -> void:
 	
 	pass # Replace with function body.
 	
-func set_employee(new_emp : Staff,p_shift_size:int):
-	if employee:
-		free_employee_from_slot()
-	employeepicture.texture = new_emp.profile_picture
-	employee = new_emp
+func set_assignment(new_assignment: ShiftAssignment, p_shift_size: int) -> void:
+	assignment = new_assignment
+	employee = new_assignment.staff
+	employeepicture.texture = employee.profile_picture
 	shift_size = p_shift_size
 	time_slot.size.x = shift_size
 	time_slot.visible=true
+
+func clear_assignment() -> void:
+	if employee:
+		free_employee_from_slot()
+	time_slot.visible = false
 	
 	
 func get_employee():
@@ -97,10 +102,12 @@ func _on_mouse_entered() -> void:
 	pass # Replace with function body.
 
 func free_employee_from_slot():
-	emit_signal("employee_freed",employee)
+	if employee:
+		emit_signal("employee_freed", employee)
 	time_slot.visible = false
 	employeepicture.texture = empty_picture
 	employee = null
+	assignment = null
 
 func _on_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("right_click") and employee:

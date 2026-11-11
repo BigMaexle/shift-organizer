@@ -5,6 +5,7 @@ extends Control
 
 @onready var profile_picture: Sprite2D = %ProfilePicture
 @onready var employee_name: Label = %Name
+@onready var skill: Label = %Skill
 
 signal is_being_dragged
 signal stop_being_dragged
@@ -28,7 +29,7 @@ func _ready() -> void:
 
 	employee_name.text = employee.name
 	profile_picture.texture = employee.profile_picture
-
+	skill.text = str(employee.skill)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

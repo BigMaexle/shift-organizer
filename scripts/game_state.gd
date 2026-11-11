@@ -81,7 +81,7 @@ static func reset() -> void:
 	
 	##indivduell
 	
-	game_state.cash = 0
+	game_state.cash = 20
 	game_state.current_day = 1
 	game_state.current_day_state = DayState.new()
 	game_state.employees = []
@@ -142,7 +142,7 @@ static func set_cash(value: int) -> void:
 	if game_state.cash == value:
 		return
 	game_state.cash = value
-	game_state.cash_changed.emit(value)
+	game_state.cash_changed.emit()
 	GlobalState.save()
 
 #endregion

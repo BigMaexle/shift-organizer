@@ -17,7 +17,7 @@ func get_assignment_for_slot(slot_index: int) -> ShiftAssignment:
 	return null
 	
 func get_revenue_for_day() -> int:
-	return 50
+	return 70
 	
 func calculate_balance(employees: Array[Staff]):
 	print("Abrechnung:")

@@ -7,6 +7,8 @@ extends Control
 @onready var calendar_panel: CalendarPanel = %CalenderPanel
 @onready var money_amount: Label = %MoneyAmount
 
+@export var staff_hirer: StaffHirer
+
 
 
 
@@ -47,4 +49,14 @@ func _update_money_label() -> void:
 
 
 func _on_hire_employee_button_pressed() -> void:
-	pass # Replace with function body.
+	if staff_hirer == null:
+		push_warning("No StaffHirer is assigned to the Desktop.")
+		return
+
+	var new_staff := staff_hirer.get_random_staff_member()
+	if new_staff == null:
+		push_warning("The StaffHirer has no staff in its pool.")
+		return
+
+	GameState.add_staff(new_staff)
+	staff_card_holder.add_staff(new_staff)

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://eqy4ciygxdi8" path="res://scenes/game/desktop/desktop.gd" id="1_inbna"]
 [ext_resource type="PackedScene" uid="uid://uo5ltkph378j" path="res://scenes/game/desktop/ShiftOrganizer/calender_panel.tscn" id="2_66xxs"]
 [ext_resource type="PackedScene" uid="uid://cl8srydh513c" path="res://scenes/game/Staff/StaffHolder/staff_holder.tscn" id="3_jt6od"]
+[ext_resource type="Resource" uid="uid://da1ib7ijs28d7" path="res://scenes/game/Staff/StaffHiring/TestStaffHirer/TestStaffHirer.tres" id="4_staff_hirer"]
 
 [node name="Desktop" type="Control" unique_id=485172167]
 layout_mode = 3
@@ -12,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_inbna")
+staff_hirer = ExtResource("4_staff_hirer")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=323185786]
 layout_mode = 1
@@ -81,9 +83,9 @@ text = "Next Day"
 
 [node name="StaffCardHolder" parent="." unique_id=1147218870 instance=ExtResource("3_jt6od")]
 layout_mode = 1
-offset_left = 132.0
-offset_top = 253.0
-offset_right = -148.0
-offset_bottom = -17.0
+offset_left = 135.0
+offset_top = 244.0
+offset_right = -145.0
+offset_bottom = -26.0
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/HireEmployeeButton" to="." method="_on_hire_employee_button_pressed"]

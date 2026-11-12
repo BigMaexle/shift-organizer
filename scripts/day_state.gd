@@ -11,6 +11,7 @@ enum Phase { SETUP, PLANNING, SETTLED }
 @export var revenue: int = 0
 @export var wage_cost: int = 0
 @export var costumer_demand: DayDemand
+var daily_balance: DayBalance
 
 
 func get_assignment_for_slot(slot_index: int) -> ShiftAssignment:
@@ -28,11 +29,22 @@ func prepare_day(current_day:int):
 func get_revenue_for_day() -> int:
 	return 70
 	
-func get_wage_cost(employees: Array[Staff]) -> int:
-	return employees.size() * 20
+func get_balance():
+	return daily_balance
 
-func calculate_balance(employees: Array[Staff]) -> int:
-	return get_revenue_for_day() - get_wage_cost(employees)
+func calculate_balance() -> int:
+	
+	daily_balance = DayBalance.new()
+	daily_balance.staffList = GameState.get_staff_list()
+	daily_balance.assignments = assignments
+	daily_balance.demand = costumer_demand
+	
+	var balancer := BalanceCalculator.new()
+	balancer.current_balance = daily_balance
+	
+	var total_balance: int = balancer.calculate_total_balance()
+
+	return  total_balance
 
 func set_assignment(assignment: ShiftAssignment) -> void:
 	remove_assignment_from_slot(assignment.slot_index)

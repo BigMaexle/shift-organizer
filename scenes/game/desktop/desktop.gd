@@ -9,6 +9,7 @@ const DAY_SETTLEMENT_WINDOW_SCENE: PackedScene = preload("res://scenes/windows/d
 @onready var calendar_panel: CalendarPanel = %CalenderPanel
 @onready var money_amount: Label = %MoneyAmount
 @export var staff_hirer: StaffHirer
+@onready var day_settlement_window: PopupWindowPanel = $DaySettlementWindow
 
 
 
@@ -40,18 +41,15 @@ func hire_staff(new_staff:Staff):
 	staff_card_holder.add_staff(new_staff)
 
 func _on_next_day_pressed() -> void:
-	var day_state := GameState.get_current_day_state()
-	var revenue := day_state.get_revenue_for_day()
-	var wage_cost := day_state.get_wage_cost(GameState.get_staff_list())
-	var settlement_window := DAY_SETTLEMENT_WINDOW_SCENE.instantiate()
-	settlement_window.set_settlement(revenue, wage_cost)
-	settlement_window.continue_pressed.connect(_on_settlement_continue_pressed)
-	add_child(settlement_window)
-	settlement_window.open()
+	GameState.proceed_to_balance()
+	var daily_balance = GameState.get_final_balance()
+	print(daily_balance)
+	day_settlement_window.set_settlement(daily_balance)
+	day_settlement_window.show()
 
 
 func _on_settlement_continue_pressed() -> void:
-	GameState.advance_day()
+	GameState.close_day()
 	_update_day_label()
 
 func _update_day_label() -> void:

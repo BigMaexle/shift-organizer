@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://uo5ltkph378j" path="res://scenes/game/desktop/ShiftOrganizer/calender_panel.tscn" id="2_66xxs"]
 [ext_resource type="PackedScene" uid="uid://cl8srydh513c" path="res://scenes/game/Staff/StaffHolder/staff_holder.tscn" id="3_jt6od"]
 [ext_resource type="Resource" uid="uid://da1ib7ijs28d7" path="res://scenes/game/Staff/StaffHiring/TestStaffHirer/TestStaffHirer.tres" id="4_staff_hirer"]
+[ext_resource type="PackedScene" uid="uid://dx3f78lst8mhc" path="res://scenes/windows/day_settlement_window.tscn" id="5_1jy8b"]
 
 [node name="Desktop" type="Control" unique_id=485172167]
 layout_mode = 3
@@ -91,4 +92,13 @@ offset_top = 244.0
 offset_right = -145.0
 offset_bottom = -26.0
 
+[node name="DaySettlementWindow" parent="." unique_id=1446713565 instance=ExtResource("5_1jy8b")]
+visible = false
+layout_mode = 1
+offset_left = -160.0
+offset_top = -90.0
+offset_right = 160.0
+offset_bottom = 90.0
+
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/HireEmployeeButton" to="." method="_on_hire_employee_button_pressed"]
+[connection signal="continue_pressed" from="DaySettlementWindow" to="." method="_on_settlement_continue_pressed"]

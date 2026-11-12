@@ -3,11 +3,13 @@ extends Resource
 
 @export var name: String = ""
 @export_range(0, 100) var skill: int = 0
-@export_range(0,8*60) var preffered_shift_length: int = 120
+@export_range(0, 8, 1) var preferred_shift_hours: int = 2
+@export_range(0,30) var base_salary: int = 20
+@export_range(0,30) var hourly_salary: int = 5
 
 @export var profile_picture: Texture2D
 
-func _init(p_name: String = "", p_skill: int = 0,p_shift_length: int = 120) -> void:
+func _init(p_name: String = "", p_skill: int = 0, p_shift_hours: int = 2) -> void:
 	name = p_name
 	skill = clampi(p_skill, 0, 100)
-	preffered_shift_length = clampi(p_shift_length, 0, 8*60)
+	preferred_shift_hours = clampi(p_shift_hours, 0, 8)

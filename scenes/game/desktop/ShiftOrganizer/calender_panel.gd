@@ -5,7 +5,7 @@ signal shift_time_changed(shift_panel: ShiftPanel, new_start_time: int)
 
 var shiftPanelScene = preload("res://scenes/game/desktop/ShiftOrganizer/shift_panel.tscn")
 
-var panel_size_x: int = 255 #### HARDCODED TO SHIFTPANELLAYOUT - HARDCODED, DONT MESS
+var panel_size_x: int = 240 #### HARDCODED TO SHIFTPANELLAYOUT - HARDCODED, DONT MESS
 
 signal staff_returned(staff:Staff)
 
@@ -19,6 +19,7 @@ var day_state: DayState
 @export_range(1, 240, 1) var snap_interval_minutes: int = 60
 
 @onready var shift_layer: VBoxContainer = %ShiftLayer
+@onready var demand_display: DemandDisplay = %DemandDisplay
 
 
 
@@ -35,13 +36,21 @@ func _ready() -> void:
 	
 	if day_state:
 		_render_day_state()
+		
+func update_UI():
+	
+	_render_day_state()
 
 func set_day_state(value: DayState) -> void:
 	day_state = value
 	if is_node_ready():
 		_render_day_state()
+		
 
 func _render_day_state() -> void:
+	
+	demand_display.display_demand(day_state.costumer_demand)
+	
 	for shift_panel in shiftpanels:
 		var slot_index: int = shift_panel.get_meta("slot_index")
 		var assignment := day_state.get_assignment_for_slot(slot_index)

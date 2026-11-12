@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cq8pwy3nm32i8"]
+
+[ext_resource type="Texture2D" uid="uid://l5wa126naq84" path="res://scenes/game/desktop/DemandDisplay/DemandBox.png" id="1_kgovw"]
+
+[node name="DemandBlock" type="Sprite2D" unique_id=625194435]
+texture = ExtResource("1_kgovw")
+hframes = 5
+frame = 1

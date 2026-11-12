@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ugvdcxevsc11"]
+
+[ext_resource type="Script" uid="uid://cfm1b4r6btpe1" path="res://scenes/game/desktop/DemandDisplay/demand_slot.gd" id="1_ixrpy"]
+[ext_resource type="PackedScene" uid="uid://cq8pwy3nm32i8" path="res://scenes/game/demand/demand_block.tscn" id="2_ixrpy"]
+
+[node name="DemandSlot" type="Control" unique_id=367975523]
+custom_minimum_size = Vector2(20, 10)
+custom_maximum_size = Vector2(20, 10)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 230.0
+offset_top = 155.0
+offset_right = -230.0
+offset_bottom = -155.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ixrpy")
+DEMAND_BLOCK_SCENE = ExtResource("2_ixrpy")

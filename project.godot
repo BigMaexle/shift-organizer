@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://dy6njylfc6bou"
 MusicController="*uid://r5t485lr3p7t"
 SceneLoader="*uid://cpehcs7n5c62p"
 UISoundController="*uid://cc37235kj4384"
+DemandService="*uid://dwam4rtou0uqx"
 
 [clean_copy_examples]
 

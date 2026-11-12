@@ -2,12 +2,15 @@
 class_name DayState
 extends Resource
 
-enum Phase { PLANNING, SETTLED }
+signal setup_calculated
 
-@export var phase: Phase = Phase.PLANNING
+enum Phase { SETUP, PLANNING, SETTLED }
+
+@export var phase: Phase = Phase.SETUP
 @export var assignments: Array[ShiftAssignment] = []
 @export var revenue: int = 0
 @export var wage_cost: int = 0
+@export var costumer_demand: DayDemand
 
 
 func get_assignment_for_slot(slot_index: int) -> ShiftAssignment:
@@ -15,6 +18,12 @@ func get_assignment_for_slot(slot_index: int) -> ShiftAssignment:
 		if assignment.slot_index == slot_index:
 			return assignment
 	return null
+	
+func prepare_day(current_day:int):
+	costumer_demand = DemandService.get_demand_for_day(current_day)
+	setup_calculated.emit()
+	phase = Phase.PLANNING
+	pass
 	
 func get_revenue_for_day() -> int:
 	return 70

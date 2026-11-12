@@ -83,7 +83,7 @@ static func reset() -> void:
 	
 	game_state.cash = 20
 	game_state.current_day = 1
-	game_state.current_day_state = DayState.new()
+	start_new_day()
 	game_state.employees = []
 	
 	
@@ -91,15 +91,25 @@ static func reset() -> void:
 	
 #region Day
 	
+signal current_day_state_changed
 @export var current_day: int = 1
 
 static func get_current_day() -> int:
 	return get_or_create_state().current_day
+	
+static func start_new_day() -> void:
+	var game_state := get_or_create_state()
+	var day := DayState.new()
+	day.prepare_day(game_state.current_day)
+
+	game_state.current_day_state = day
+	GlobalState.save()
+	game_state.current_day_state_changed.emit()
 
 static func get_current_day_state() -> DayState:
 	var game_state := get_or_create_state()
 	if game_state.current_day_state == null:
-		game_state.current_day_state = DayState.new()
+		start_new_day()
 		GlobalState.save()
 	return game_state.current_day_state
 
@@ -113,7 +123,7 @@ static func advance_day() -> void:
 		
 	
 	game_state.current_day += 1
-	game_state.current_day_state = DayState.new()
+	start_new_day()
 	GlobalState.save()
 	
 #endregion
@@ -145,4 +155,16 @@ static func set_cash(value: int) -> void:
 	game_state.cash_changed.emit()
 	GlobalState.save()
 
+#endregion
+
+#region Demand
+
+static func get_current_day_demand() -> DayDemand:
+	var game_state := get_or_create_state()
+	var demand = game_state.get_current_day_state().costumer_demand as DayDemand
+	if demand == null:
+		push_error("No Demand for current Day saved")
+		return null
+	return demand
+	
 #endregion

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bivmoc7v1bivp"]
+
+[ext_resource type="Script" uid="uid://bwhun630l03dn" path="res://scenes/game/desktop/DemandDisplay/demand_display.gd" id="1_3ausc"]
+[ext_resource type="Script" uid="uid://b81byjmuqy5uc" path="res://scenes/game/desktop/DemandDisplay/hours.gd" id="2_8ui2y"]
+[ext_resource type="PackedScene" uid="uid://ugvdcxevsc11" path="res://scenes/game/desktop/DemandDisplay/demand_slot.tscn" id="3_yuxq1"]
+
+[node name="DemandDisplay" type="VBoxContainer" unique_id=1009545680]
+custom_minimum_size = Vector2(256, 10)
+custom_maximum_size = Vector2(256, -1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 94.0
+offset_right = -204.0
+offset_bottom = -189.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3ausc")
+
+[node name="Hours" type="HBoxContainer" parent="." unique_id=344295666 node_paths=PackedStringArray("hourly_slots")]
+layout_mode = 2
+theme_override_constants/separation = 0
+script = ExtResource("2_8ui2y")
+hourly_slots = [NodePath("6AM"), NodePath("7AM"), NodePath("8AM"), NodePath("9AM"), NodePath("10AM"), NodePath("11AM"), NodePath("12PM"), NodePath("13PM"), NodePath("14PM"), NodePath("15PM"), NodePath("16PM"), NodePath("17PM")]
+
+[node name="6AM" parent="Hours" unique_id=1805985745 instance=ExtResource("3_yuxq1")]
+layout_mode = 2
+
+[node name="7AM" parent="Hours" unique_id=1442373512 instance=ExtResource("3_yuxq1")]
+layout_mode = 2
+
+[node name="8AM" parent="Hours" unique_id=1332702412 instance=ExtResource("3_yuxq1")]
+layout_mode = 2
+
+[node name="9AM" parent="Hours" unique_id=994115793 instance=ExtResource("3_yuxq1")]
+layout_mode = 2
+
+[node name="10AM" parent="Hours" unique_id=1223130760 instance=ExtResource("3_yuxq1")]
+layout_mode = 2
+
+[node name="11AM" parent="Hours" unique_id=1897079575 instance=ExtResource("3_yuxq1")]
+layout_mode = 2
+
+[node name="12PM" parent="Hours" unique_id=2088035927 instance=ExtResource("3_yuxq1")]
+layout_mode = 2
+
+[node name="13PM" parent="Hours" unique_id=1233906141 instance=ExtResource("3_yuxq1")]
+layout_mode = 2
+
+[node name="14PM" parent="Hours" unique_id=710994645 instance=ExtResource("3_yuxq1")]
+layout_mode = 2
+
+[node name="15PM" parent="Hours" unique_id=599447530 instance=ExtResource("3_yuxq1")]
+layout_mode = 2
+
+[node name="16PM" parent="Hours" unique_id=1738637231 instance=ExtResource("3_yuxq1")]
+layout_mode = 2
+
+[node name="17PM" parent="Hours" unique_id=1227345436 instance=ExtResource("3_yuxq1")]
+layout_mode = 2

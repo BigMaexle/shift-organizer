@@ -8,7 +8,6 @@ const DAY_SETTLEMENT_WINDOW_SCENE: PackedScene = preload("res://scenes/windows/d
 @onready var staff_card_holder: StaffCardHolder = $StaffCardHolder
 @onready var calendar_panel: CalendarPanel = %CalenderPanel
 @onready var money_amount: Label = %MoneyAmount
-
 @export var staff_hirer: StaffHirer
 
 
@@ -20,10 +19,14 @@ func _ready() -> void:
 	staff_card_holder.connect("staff_card_dropped",_on_staff_card_dropped)
 	calendar_panel.connect("staff_returned",_on_staff_returned)
 	GameState.get_or_create_state().cash_changed.connect(_update_money_label)
+	GameState.get_or_create_state().current_day_state_changed.connect(_update_UI)
 	_update_money_label()
 	_update_day_label()
+	_update_UI()
 	
-
+func _update_UI():
+	var current_demand = GameState.get_or_create_state().get_current_day_state().costumer_demand
+	calendar_panel.update_UI()
 	
 func _on_staff_returned(staff:Staff):
 	staff_card_holder.add_staff(staff)

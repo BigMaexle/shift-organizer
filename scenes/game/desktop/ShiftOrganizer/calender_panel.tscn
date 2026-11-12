@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://uo5ltkph378j"]
 
 [ext_resource type="Script" uid="uid://c1obauubawpps" path="res://scenes/game/desktop/ShiftOrganizer/calender_panel.gd" id="1_7ravs"]
+[ext_resource type="PackedScene" uid="uid://bivmoc7v1bivp" path="res://scenes/game/desktop/DemandDisplay/demand_display.tscn" id="2_8l4n8"]
 [ext_resource type="Texture2D" uid="uid://br4ophsu1hnti" path="res://scenes/game/desktop/ShiftOrganizer/timeticks.png" id="2_g135p"]
 
 [node name="CalenderPanel" type="Control" unique_id=1051746464]
@@ -26,6 +27,13 @@ grow_vertical = 2
 [node name="Spacer" type="Control" parent="SurfaceLayer" unique_id=1986743871]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+
+[node name="DemandDisplay" parent="SurfaceLayer" unique_id=1009545680 instance=ExtResource("2_8l4n8")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(7, 6)
 
 [node name="ShiftLayer" type="VBoxContainer" parent="SurfaceLayer" unique_id=348054042]
 unique_name_in_owner = true

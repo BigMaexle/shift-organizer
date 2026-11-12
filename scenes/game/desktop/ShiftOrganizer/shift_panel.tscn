@@ -35,6 +35,8 @@ theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 7
 
 [node name="Panel" type="PanelContainer" parent="Calender" unique_id=2003126059]
+custom_minimum_size = Vector2(244, 0)
+custom_maximum_size = Vector2(244, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2

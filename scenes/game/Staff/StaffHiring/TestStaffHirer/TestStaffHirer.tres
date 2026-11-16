@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://s6jkg6ot0jsf" path="res://scenes/game/Staff/StaffHiring/StaffHirer.gd" id="1_na6ge"]
 [ext_resource type="Script" uid="uid://dlmuwa6foudtv" path="res://scripts/staff.gd" id="2_jerks"]
-[ext_resource type="Resource" uid="uid://bngqdqwnwcbrf" path="res://scenes/game/Staff/employees/joe_average/JoeAverage.tres" id="3_jerks"]
+[ext_resource type="Resource" uid="uid://bngqdqwnwcbrf" path="res://resources/employees/joe_average/JoeAverage.tres" id="3_jerks"]
 
 [resource]
 script = ExtResource("1_na6ge")

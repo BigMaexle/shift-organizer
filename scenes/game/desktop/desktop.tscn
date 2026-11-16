@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://eqy4ciygxdi8" path="res://scenes/game/desktop/desktop.gd" id="1_inbna"]
 [ext_resource type="PackedScene" uid="uid://uo5ltkph378j" path="res://scenes/game/desktop/ShiftOrganizer/calender_panel.tscn" id="2_66xxs"]
+[ext_resource type="Texture2D" uid="uid://dqilg118yevax" path="res://assets/background/Desktop.png" id="3_5e8yl"]
 [ext_resource type="PackedScene" uid="uid://cl8srydh513c" path="res://scenes/game/Staff/StaffHolder/staff_holder.tscn" id="3_jt6od"]
 [ext_resource type="Resource" uid="uid://da1ib7ijs28d7" path="res://scenes/game/Staff/StaffHiring/TestStaffHirer/TestStaffHirer.tres" id="4_staff_hirer"]
 [ext_resource type="PackedScene" uid="uid://dx3f78lst8mhc" path="res://scenes/windows/day_settlement_window.tscn" id="5_1jy8b"]
+[ext_resource type="PackedScene" uid="uid://b8gd48pro8xqa" path="res://scenes/game/magnifying_glass/glass_object/magnifying_glass.tscn" id="7_pw852"]
+[ext_resource type="PackedScene" uid="uid://dojach600ik6i" path="res://scenes/windows/staff_inspector_window.tscn" id="8_1mphx"]
 
 [node name="Desktop" type="Control" unique_id=485172167]
 layout_mode = 3
@@ -15,6 +18,12 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_inbna")
 staff_hirer = ExtResource("4_staff_hirer")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2061334685]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_5e8yl")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=323185786]
 layout_mode = 1
@@ -31,21 +40,27 @@ theme_override_constants/margin_bottom = 10
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1035030168]
 layout_mode = 2
 
-[node name="TitleContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=271709455]
+[node name="TitleMargin" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=933088075]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+
+[node name="TitleContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TitleMargin" unique_id=271709455]
 layout_mode = 2
 
-[node name="DayLabel" type="Label" parent="MarginContainer/VBoxContainer/TitleContainer" unique_id=429512387]
+[node name="DayLabel" type="Label" parent="MarginContainer/VBoxContainer/TitleMargin/TitleContainer" unique_id=429512387]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Day 1 - Morning"
 
-[node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer/TitleContainer" unique_id=511717061]
+[node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer/TitleMargin/TitleContainer" unique_id=511717061]
 layout_mode = 2
 size_flags_horizontal = 10
 text = "Balance:"
 horizontal_alignment = 2
 
-[node name="MoneyAmount" type="Label" parent="MarginContainer/VBoxContainer/TitleContainer" unique_id=279830756]
+[node name="MoneyAmount" type="Label" parent="MarginContainer/VBoxContainer/TitleMargin/TitleContainer" unique_id=279830756]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
@@ -92,13 +107,32 @@ offset_top = 244.0
 offset_right = -145.0
 offset_bottom = -26.0
 
+[node name="MagnifyingGlass" parent="." unique_id=2058002918 instance=ExtResource("7_pw852")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 141.0
+offset_top = -96.0
+offset_right = 191.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="DaySettlementWindow" parent="." unique_id=1446713565 instance=ExtResource("5_1jy8b")]
 visible = false
 layout_mode = 1
-offset_left = -160.0
 offset_top = -90.0
-offset_right = 160.0
 offset_bottom = 90.0
+
+[node name="StaffInspectorWindow" parent="." unique_id=343706911 instance=ExtResource("8_1mphx")]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 1
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/HireEmployeeButton" to="." method="_on_hire_employee_button_pressed"]
 [connection signal="continue_pressed" from="DaySettlementWindow" to="." method="_on_settlement_continue_pressed"]

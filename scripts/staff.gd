@@ -1,11 +1,13 @@
 class_name Staff
 extends Resource
 
+@export var ID: String = ""
 @export var name: String = ""
 @export_range(0, 100) var skill: int = 0
 @export_range(0, 8, 1) var preferred_shift_hours: int = 2
 @export_range(0,30) var base_salary: int = 20
 @export_range(0,30) var hourly_salary: int = 5
+@export_range(0,100) var morale: int = 100
 
 @export var profile_picture: Texture2D
 

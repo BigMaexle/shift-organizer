@@ -5,9 +5,21 @@
 
 [node name="DaySettlementWindow" unique_id=1446713565 instance=ExtResource("1_popup")]
 process_mode = 3
-custom_minimum_size = Vector2(320, 180)
+custom_minimum_size = Vector2(420, 300)
+offset_left = -210.0
+offset_top = -150.0
+offset_right = 210.0
+offset_bottom = 150.0
 script = ExtResource("2_script")
 pauses_game = true
 update_content = true
-title = "Tagesabrechnung"
-close_button_text = "Weiter"
+
+[node name="BoxContainer" parent="ContentContainer/BoxContainer/BodyMargin" parent_id_path=PackedInt32Array(590613964) index="0" unique_id=1957884530]
+vertical = false
+
+[node name="RightDescription" type="RichTextLabel" parent="ContentContainer/BoxContainer/BodyMargin/BoxContainer" index="1" unique_id=96936173]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+vertical_alignment = 1

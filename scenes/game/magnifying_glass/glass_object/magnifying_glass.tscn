@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b8gd48pro8xqa"]
+
+[ext_resource type="Texture2D" uid="uid://citqdx3w3khkf" path="res://assets/Glasses/glasses_shadow.png" id="1_dkqmw"]
+[ext_resource type="Texture2D" uid="uid://b48rmytmjktcg" path="res://assets/Glasses/glasses.png" id="1_gdp6y"]
+[ext_resource type="Script" uid="uid://c1pdwsxewkxu1" path="res://scenes/game/magnifying_glass/glass_object/magnifying_glass.gd" id="1_tb4wb"]
+
+[node name="MagnifyingGlass" type="Control" unique_id=2058002918]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 1
+script = ExtResource("1_tb4wb")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=836343477]
+position = Vector2(24, 19)
+texture = ExtResource("1_dkqmw")
+offset = Vector2(0, 5)
+
+[node name="Glass" type="Sprite2D" parent="." unique_id=1113064503]
+position = Vector2(24, 21)
+texture = ExtResource("1_gdp6y")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

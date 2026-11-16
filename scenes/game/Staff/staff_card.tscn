@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bo5wuen4f6ypv" path="res://scenes/game/Staff/staff_card.gd" id="1_hce3s"]
 [ext_resource type="Texture2D" uid="uid://non0pqm1vvdt" path="res://scenes/game/Staff/StaffCard.png" id="1_irmt7"]
-[ext_resource type="Resource" uid="uid://bngqdqwnwcbrf" path="res://scenes/game/Staff/employees/joe_average/JoeAverage.tres" id="2_g3we2"]
+[ext_resource type="Resource" uid="uid://bngqdqwnwcbrf" path="res://resources/employees/joe_average/JoeAverage.tres" id="2_g3we2"]
 [ext_resource type="Texture2D" uid="uid://cemes0o3mu3i1" path="res://scenes/game/Staff/StaffPotraits/empty_picture.png" id="4_s4kmc"]
 
 [node name="StaffCard" type="Control" unique_id=1262310252]
@@ -67,15 +67,14 @@ custom_maximum_size = Vector2(40, 20)
 layout_mode = 2
 text = "Name"
 horizontal_alignment = 1
-autowrap_mode = 1
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1659060743]
 layout_mode = 2
 
-[node name="Skill" type="Label" parent="MarginContainer/VBoxContainer" unique_id=362031530]
+[node name="Morale" type="Label" parent="MarginContainer/VBoxContainer" unique_id=362031530]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Skill"
+text = "Morale"
 horizontal_alignment = 1
 
 [connection signal="button_down" from="DragArea" to="." method="_on_drag_area_button_down"]

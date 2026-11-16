@@ -2,7 +2,7 @@ class_name ShiftPanel
 extends HBoxContainer
 
 signal shift_moved(new_x:float)
-signal employee_freed(staff:Staff)
+signal assignment_released
 
 var employee: Staff = null
 var assignment: ShiftAssignment
@@ -102,8 +102,6 @@ func _on_mouse_entered() -> void:
 	pass # Replace with function body.
 
 func free_employee_from_slot():
-	if employee:
-		emit_signal("employee_freed", employee)
 	time_slot.visible = false
 	employeepicture.texture = empty_picture
 	employee = null
@@ -111,5 +109,4 @@ func free_employee_from_slot():
 
 func _on_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("right_click") and employee:
-		free_employee_from_slot() 
-	pass # Replace with function body.
+		assignment_released.emit()

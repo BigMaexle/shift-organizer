@@ -7,8 +7,6 @@ var shiftPanelScene = preload("res://scenes/game/desktop/ShiftOrganizer/shift_pa
 
 var panel_size_x: int = 240 #### HARDCODED TO SHIFTPANELLAYOUT - HARDCODED, DONT MESS
 
-signal staff_returned(staff:Staff)
-
 var shiftpanels: Array[ShiftPanel]
 var day_state: DayState
 
@@ -24,11 +22,11 @@ var day_state: DayState
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	for i in range(3):
+	for i in range(2):
 		var new_shift: ShiftPanel = shiftPanelScene.instantiate()
 		shift_layer.add_child(new_shift)
 		new_shift.shift_moved.connect(_on_shift_panel_moved.bind(new_shift))
-		new_shift.employee_freed.connect(return_freed_staff_to_desktop.bind(new_shift))
+		new_shift.assignment_released.connect(_on_shiftpanel_cleared.bind(new_shift))
 		shiftpanels.append(new_shift)
 		new_shift.set_meta("slot_index", i)
 	
@@ -36,7 +34,8 @@ func _ready() -> void:
 		_render_day_state()
 		
 func update_UI():
-	
+	var day_state = GameState.get_or_create_state().get_current_day_state()
+	set_day_state(day_state)
 	_render_day_state()
 
 func set_day_state(value: DayState) -> void:
@@ -44,6 +43,14 @@ func set_day_state(value: DayState) -> void:
 	if is_node_ready():
 		_render_day_state()
 		
+func staff_is_planned(staff_id:String):
+	var is_planned_flag = false
+	for shift_panel in shiftpanels:
+		if not shift_panel.assignment:
+			continue
+		if shift_panel.assignment.staff.ID == staff_id:
+			is_planned_flag = true
+	return is_planned_flag
 
 func _render_day_state() -> void:
 	
@@ -61,15 +68,17 @@ func _render_day_state() -> void:
 func try_assign_staff_at(staff:Staff,drop_position:Vector2):
 	for shift_panel in shiftpanels:
 		if shift_panel.get_global_rect().has_point(drop_position):
-			add_employee_to_shift_panel(staff, shift_panel)
-			return true
+			if shift_panel.assignment == null:
+				add_employee_to_shift_panel(staff, shift_panel)
+				return true
 	return false
 	
-func return_freed_staff_to_desktop(staff:Staff,shiftpanel:ShiftPanel):
+func _on_shiftpanel_cleared(shiftpanel:ShiftPanel):
 	if day_state:
 		day_state.remove_assignment_from_slot(shiftpanel.get_meta("slot_index"))
+		print("weg")
 		GlobalState.save()
-	staff_returned.emit(staff)
+	SignalBus.update_all_UI.emit()
 	
 #region utils
 
@@ -112,7 +121,6 @@ func _on_shift_panel_moved(new_x: float, shift_panel: ShiftPanel) -> void:
 		shift_panel.assignment.start_hour = new_start_hour
 		GlobalState.save()
 	shift_time_changed.emit(shift_panel, new_start_hour)
-	print("new start Time: %s" % format_hour(new_start_hour))
 
 func add_employee_to_shift_panel(employee:Staff,shiftpanel:ShiftPanel):
 	if day_state == null:

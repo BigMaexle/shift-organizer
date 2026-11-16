@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Staff" format=3 uid="uid://bngqdqwnwcbrf"]
+
+[ext_resource type="Texture2D" uid="uid://dwb4hdqh7nhbt" path="res://resources/employees/joe_average/Joe.png" id="1_ji2ei"]
+[ext_resource type="Script" uid="uid://dlmuwa6foudtv" path="res://scripts/staff.gd" id="2_vodjx"]
+
+[resource]
+script = ExtResource("2_vodjx")
+ID = "JOE"
+name = "Joey"
+skill = 50
+preferred_shift_hours = 5
+profile_picture = ExtResource("1_ji2ei")
+metadata/_custom_type_script = "uid://dlmuwa6foudtv"

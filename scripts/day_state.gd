@@ -25,9 +25,7 @@ func prepare_day(current_day:int):
 	setup_calculated.emit()
 	phase = Phase.PLANNING
 	pass
-	
-func get_revenue_for_day() -> int:
-	return 70
+
 	
 func get_balance():
 	return daily_balance

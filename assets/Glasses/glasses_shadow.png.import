@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwb4hdqh7nhbt"
-path="res://.godot/imported/Joe.png-498f3427354fcc8e7653d8adae7a03ad.ctex"
+uid="uid://citqdx3w3khkf"
+path="res://.godot/imported/glasses_shadow.png-9a4f3cb6d0595289678c16d215e4da70.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/game/Staff/employees/joe_average/Joe.png"
-dest_files=["res://.godot/imported/Joe.png-498f3427354fcc8e7653d8adae7a03ad.ctex"]
+source_file="res://assets/Glasses/glasses_shadow.png"
+dest_files=["res://.godot/imported/glasses_shadow.png-9a4f3cb6d0595289678c16d215e4da70.ctex"]
 
 [params]
 

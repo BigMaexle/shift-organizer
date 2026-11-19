@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_5cqmv")
-hours = Array[float]([0.0, 0.0, 0.0, 1.0, 2.0, 2.0, 2.0, 2.0, 1.0, 1.0, 1.0, 0.0])
+hours = Array[float]([0.0, 0.0, 0.0, 1.0, 2.0, 2.0, 2.0, 2.0, 1.0, 0.0, 0.0, 0.0])
 metadata/_custom_type_script = "uid://byjed8tvjyqbm"

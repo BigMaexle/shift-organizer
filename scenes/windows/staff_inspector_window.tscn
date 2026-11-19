@@ -51,19 +51,16 @@ custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 bbcode_enabled = true
-text = "[b]Identity[/b]
-Name: Joey
-ID: JOE
+text = "
+Name: %s
+Preferred shift length: %d hours
 
-[b]Work profile[/b]
-Skill: 50 / 100
-Preferred shift: 5 hours
+Base salary: $%d / day
+Hourly salary: $%d / hour
 
-[b]Pay[/b]
-Base salary: $20
-Hourly salary: $5 / hour
-
-[b]Morale[/b]
-100 / 100"
+Morale
+%d / 100
+ Traits:
+%s"
 fit_content = true
 vertical_alignment = 1

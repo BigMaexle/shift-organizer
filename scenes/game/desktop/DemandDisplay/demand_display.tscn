@@ -3,23 +3,28 @@
 [ext_resource type="Script" uid="uid://bwhun630l03dn" path="res://scenes/game/desktop/DemandDisplay/demand_display.gd" id="1_3ausc"]
 [ext_resource type="Script" uid="uid://b81byjmuqy5uc" path="res://scenes/game/desktop/DemandDisplay/hours.gd" id="2_8ui2y"]
 [ext_resource type="PackedScene" uid="uid://ugvdcxevsc11" path="res://scenes/game/desktop/DemandDisplay/demand_slot.tscn" id="3_yuxq1"]
+[ext_resource type="Texture2D" uid="uid://dmn1hpvw8iiws" path="res://scenes/game/desktop/DemandDisplay/TimeTable.png" id="4_8ui2y"]
 
-[node name="DemandDisplay" type="VBoxContainer" unique_id=1009545680]
+[node name="DemandDisplay" type="Control" unique_id=1859430491]
 custom_minimum_size = Vector2(256, 10)
 custom_maximum_size = Vector2(256, -1)
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 20.0
 offset_top = 94.0
 offset_right = -204.0
-offset_bottom = -189.0
+offset_bottom = -116.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_3ausc")
 
 [node name="Hours" type="HBoxContainer" parent="." unique_id=344295666 node_paths=PackedStringArray("hourly_slots")]
-layout_mode = 2
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 10.0
 theme_override_constants/separation = 0
 script = ExtResource("2_8ui2y")
 hourly_slots = [NodePath("6AM"), NodePath("7AM"), NodePath("8AM"), NodePath("9AM"), NodePath("10AM"), NodePath("11AM"), NodePath("12PM"), NodePath("13PM"), NodePath("14PM"), NodePath("15PM"), NodePath("16PM"), NodePath("17PM")]
@@ -59,3 +64,24 @@ layout_mode = 2
 
 [node name="17PM" parent="Hours" unique_id=1227345436 instance=ExtResource("3_yuxq1")]
 layout_mode = 2
+
+[node name="HourPointer" type="ColorRect" parent="." unique_id=1095872078]
+visible = false
+z_index = 1
+custom_minimum_size = Vector2(1, 100)
+custom_maximum_size = Vector2(1, 120)
+layout_mode = 1
+offset_left = -10.0
+offset_top = -5.0
+offset_right = -9.0
+offset_bottom = 115.0
+color = Color(0.9882353, 1, 0.7529412, 1)
+
+[node name="TimeTable" type="TextureRect" parent="." unique_id=264530774]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -15.0
+offset_right = 252.0
+offset_bottom = -4.0
+texture = ExtResource("4_8ui2y")
+stretch_mode = 2

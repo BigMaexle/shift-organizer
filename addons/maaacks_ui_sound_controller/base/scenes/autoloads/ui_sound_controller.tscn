@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cc37235kj4384"]
 
 [ext_resource type="Script" uid="uid://b5oej1q4h7jvh" path="res://addons/maaacks_ui_sound_controller/base/scripts/ui_sound_controller.gd" id="1_7ohe0"]
+[ext_resource type="AudioStream" uid="uid://dir8hd4ebftqg" path="res://SFX/UI/click2.wav" id="2_wyf2w"]
 
 [node name="UISoundController" type="Node" unique_id=1329311315]
 script = ExtResource("1_7ohe0")
+button_pressed = ExtResource("2_wyf2w")

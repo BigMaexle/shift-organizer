@@ -21,15 +21,47 @@ func display_employee(employee: Staff) -> void:
 	title = display_name
 	employee_picture.texture = employee.profile_picture
 
-	var safe_id := employee.ID.replace("[", "[lb]")
-	var safe_name := display_name.replace("[", "[lb]")
-	employee_details.text = "\nName: %s\nPreferred shift length: %d hours\n\nBase salary: $%d\nHourly salary: $%d / hour\n\n[b]Morale[/b]\n%d / 100" % [
-		safe_name,
-		employee.preferred_shift_hours,
+	employee_details.text = _create_employee_details_text(employee, display_name)
+
+func _create_employee_details_text(employee: Staff, display_name: String) -> String:
+	var sections: Array[String] = [
+		_create_identity_section(display_name),
+		_create_shift_section(employee),
+		_create_salary_section(employee),
+		_create_morale_section(employee),
+		_create_traits_section(employee.traits),
+	]
+	return "\n\n".join(sections)
+
+func _create_identity_section(display_name: String) -> String:
+	return "Name: %s" % _escape_bbcode(display_name)
+
+func _create_shift_section(employee: Staff) -> String:
+	return "Preferred shift length: %d hours" % employee.preferred_shift_hours
+
+func _create_salary_section(employee: Staff) -> String:
+	return "Base salary: $%d / day\nHourly salary: $%d / hour" % [
 		employee.base_salary,
 		employee.hourly_salary,
-		employee.morale,
 	]
+
+func _create_morale_section(employee: Staff) -> String:
+	return "Morale\n%d / 100" % employee.morale
+
+func _create_traits_section(traits: Array[StaffTrait]) -> String:
+	var trait_descriptions: Array[String] = []
+
+	for t in traits:
+		if t == null:
+			continue
+		trait_descriptions.append(_escape_bbcode(t.label+" - "+t.description))
+
+	if trait_descriptions.is_empty():
+		return "Traits\nNo traits"
+	return "Traits\n%s" % "\n".join(trait_descriptions)
+
+func _escape_bbcode(value: String) -> String:
+	return value.replace("[", "[lb]")
 
 func _ready() -> void:
 	super._ready()

@@ -89,8 +89,14 @@ static func reset() -> void:
 	
 	GlobalState.save()
 	
+#region Hour
+
+
+
+#endregion
 #region Day
 	
+signal on_working_day_finished
 signal current_day_state_changed
 @export var current_day: int = 1
 
@@ -105,6 +111,7 @@ static func start_new_day() -> void:
 	game_state.current_day_state = day
 	GlobalState.save()
 	game_state.current_day_state_changed.emit()
+	SignalBus.new_day.emit()
 
 static func get_current_day_state() -> DayState:
 	var game_state := get_or_create_state()
@@ -112,6 +119,22 @@ static func get_current_day_state() -> DayState:
 		start_new_day()
 		GlobalState.save()
 	return game_state.current_day_state
+	
+static func advance_hour():
+	var game_state := get_or_create_state()
+	var day_state := get_current_day_state()
+	day_state.current_hour += 1
+	SignalBus.hour_advanced.emit()
+	if day_state.current_hour >= day_state.end_hour:
+		SignalBus.end_working_day.emit()
+		proceed_to_balance()
+	
+static func start_working_day():
+	var game_state := get_or_create_state()
+	var day_state := get_current_day_state()
+	day_state.phase = day_state.Phase.WORKING
+	SignalBus.working_day_started.emit()
+	
 	
 static func close_day() -> void:
 	var game_state := get_or_create_state()
@@ -126,13 +149,39 @@ static func get_final_balance():
 	return balance
 	
 
+signal settlement_ready
+signal morale_impacts_ready(impacts: Array[MoraleImpact])
+
 static func proceed_to_balance() -> void:
-	var game_state := get_or_create_state()
-	var day_state := get_current_day_state()
+	var state := get_or_create_state()
+	var day := get_current_day_state()
+
+	if day.phase != DayState.Phase.WORKING:
+		return
+
+	set_cash(state.cash + day.calculate_balance())
+	day.phase = DayState.Phase.SETTLEMENT
+	GlobalState.save()
+	state.settlement_ready.emit()
+
+static func proceed_to_morale() -> void:
+	var state := get_or_create_state()
+	var day := get_current_day_state()
+
+	if day.phase != DayState.Phase.SETTLEMENT:
+		return
+
+	var impacts := day.calculate_morale_impacts()
+	#todo => day.apply_morale_impacts()
+	day.phase = DayState.Phase.MORALE
+	GlobalState.save()
+	state.morale_impacts_ready.emit(impacts)
 	
-	if day_state.phase != day_state.Phase.SETTLED:
-		set_cash(game_state.cash + day_state.calculate_balance())
-		day_state.phase = day_state.Phase.SETTLED
+static func get_current_week() -> int:
+	return floori((get_current_day() - 1) / 7.0) + 1
+
+static func get_weekday() -> int:
+	return ((get_current_day() - 1) % 7) + 1
 	
 #endregion
 
@@ -146,6 +195,12 @@ static func add_staff(emp: Staff) -> void:
 	var game_state := get_or_create_state()
 	game_state.employees.append(emp)
 	GlobalState.save()
+	
+static func fire_staff(emp:Staff) -> void:
+	var game_state := get_or_create_state()
+	game_state.employees.erase(emp)
+	GlobalState.save()
+	SignalBus.update_all_UI.emit()
 #endregion
 
 #region Cash

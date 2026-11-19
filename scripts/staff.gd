@@ -8,6 +8,7 @@ extends Resource
 @export_range(0,30) var base_salary: int = 20
 @export_range(0,30) var hourly_salary: int = 5
 @export_range(0,100) var morale: int = 100
+@export var traits: Array[StaffTrait] = []
 
 @export var profile_picture: Texture2D
 

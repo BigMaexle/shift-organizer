@@ -1,6 +1,8 @@
 class_name BalanceCalculator 
 extends Node
 
+const REVENUE_PER_DEMAND_BLOCK: int = 20
+
 var current_balance: DayBalance
 
 
@@ -28,25 +30,61 @@ func calculate_total_wages() -> int:
 	return calculate_total_base_salary() + calculate_hourly_wages()
 	
 func calculate_total_revenue() -> int:
-	if current_balance == null or current_balance.demand == null:
-		return 0
 	var revenue := 0
+	for block in calculate_revenue_breakdown():
+		revenue += block.revenue
+	return revenue
+
+## Groups fully fulfilled demand hours by demand level.
+func calculate_revenue_breakdown() -> Array[Dictionary]:
+	var breakdown: Array[Dictionary] = []
+	if current_balance == null or current_balance.demand == null:
+		return breakdown
+
+	var grouped: Dictionary = {}
 	for hour_index in range(current_balance.demand.hours.size()):
-		var required_staff := current_balance.demand.hours[hour_index]
-		if required_staff <= 0.0:
+		var demand_level := ceili(current_balance.demand.hours[hour_index])
+		if demand_level <= 0:
 			continue
+
 		# Demand slot 0 represents 06:00, matching the calendar's default start.
 		var hour_start := 6 + hour_index
-		var hour_end := hour_start + 1
-		var assigned_staff := 0
-		for assignment in current_balance.assignments:
-			if assignment == null or assignment.staff == null:
-				continue
-			if assignment.start_hour < hour_end and assignment.get_end_hour() > hour_start:
-				assigned_staff += 1
-		# Only staff covered by demand generate revenue, at $20 per person.
-		revenue += mini(assigned_staff, ceili(required_staff)) * 20
-	return revenue
+		var assigned_staff := _count_assigned_staff(hour_start)
+		if assigned_staff < demand_level:
+			continue
+		var fulfilled_staff := demand_level
+
+		if not grouped.has(demand_level):
+			grouped[demand_level] = {}
+		var fulfilled_counts: Dictionary = grouped[demand_level]
+		fulfilled_counts[fulfilled_staff] = fulfilled_counts.get(fulfilled_staff, 0) + 1
+
+	var demand_levels: Array = grouped.keys()
+	demand_levels.sort()
+	for demand_level in demand_levels:
+		var fulfilled_counts: Dictionary = grouped[demand_level]
+		var fulfilled_levels: Array = fulfilled_counts.keys()
+		fulfilled_levels.sort()
+		for fulfilled_staff in fulfilled_levels:
+			var hours: int = fulfilled_counts[fulfilled_staff]
+			breakdown.append({
+				"demand": demand_level,
+				"hours": hours,
+				"revenue": hours * fulfilled_staff * REVENUE_PER_DEMAND_BLOCK
+			})
+	return breakdown
+
+
+func _count_assigned_staff(hour_start: int) -> int:
+	var assigned_staff := 0
+	if current_balance == null:
+		return assigned_staff
+	for assignment in current_balance.assignments:
+		if assignment == null or assignment.staff == null:
+			continue
+		if assignment.start_hour < hour_start + 1 and assignment.get_end_hour() > hour_start:
+			assigned_staff += 1
+	return assigned_staff
 	
 func calculate_total_balance() -> int:
 	return calculate_total_revenue() - calculate_total_wages()

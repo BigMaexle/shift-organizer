@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DayDemand" format=3 uid="uid://b5kg72oxn3lxn"]
+
+[ext_resource type="Script" uid="uid://byjed8tvjyqbm" path="res://scenes/game/demand/DayDemand.gd" id="1_a8k1d"]
+
+[resource]
+script = ExtResource("1_a8k1d")
+hours = Array[float]([0.0, 0.0, 2.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0])
+metadata/_custom_type_script = "uid://byjed8tvjyqbm"

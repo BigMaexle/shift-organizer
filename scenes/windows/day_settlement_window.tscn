@@ -13,13 +13,19 @@ offset_bottom = 150.0
 script = ExtResource("2_script")
 pauses_game = true
 update_content = true
+title = "Daily Result"
+
+[node name="TitleLabel" parent="ContentContainer/BoxContainer/TitleMargin/BoxContainer" parent_id_path=PackedInt32Array(1788474031) index="0" unique_id=1049966061]
+text = "Daily Result"
 
 [node name="BoxContainer" parent="ContentContainer/BoxContainer/BodyMargin" parent_id_path=PackedInt32Array(590613964) index="0" unique_id=1957884530]
 vertical = false
+
+[node name="DescriptionLabel" parent="ContentContainer/BoxContainer/BodyMargin/BoxContainer" index="0" unique_id=617407155]
+vertical_alignment = 0
 
 [node name="RightDescription" type="RichTextLabel" parent="ContentContainer/BoxContainer/BodyMargin/BoxContainer" index="1" unique_id=96936173]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 bbcode_enabled = true
-vertical_alignment = 1

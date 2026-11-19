@@ -7,7 +7,7 @@ signal continue_pressed
 @onready var right_description: RichTextLabel = %RightDescription
 
 func set_settlement(day_balance:DayBalance) -> void:
-	close_button_text = "Continue"
+	close_button_text = "Continue to next day"
 	if day_balance == null:
 		text = "[b]No daily settlement available.[/b]"
 		right_description.text = ""
@@ -20,10 +20,26 @@ func set_settlement(day_balance:DayBalance) -> void:
 	var hourly_wages := calculator.calculate_hourly_wages()
 	var wages := base_salary + hourly_wages
 	var result := revenue - wages
-
-	var report := "[b]Daily result[/b]\nRevenue\nBase salaries\nShift wages\n[b]Net balance[/b]\n\n"
-	var amounts := "\n[right]%s $[/right]\n[right]−%s $[/right]\n[right]−%s $[/right]\n[right][b]%s %s $[/b][/right]\n\n" % [
-		_format_money(revenue),
+	
+	var report: String =""
+	var amounts: String = "\n\n\n\n"
+	report += "Revenue:\n\n[left]      DemandLevel[/left]\n\n"
+	for block in calculator.calculate_revenue_breakdown():
+		var demand_level: int = block.demand
+		var hours: int = block.hours
+		var block_revenue: int = block.revenue
+		report += "[left] %d ×        %d     \n" % [hours, demand_level]
+		amounts += "[right]%d × %s $ = %s $[/right]\n" % [
+			hours ,
+			_format_money(BalanceCalculator.REVENUE_PER_DEMAND_BLOCK * demand_level),
+			_format_money(block_revenue)
+		]
+	report += "\nTotal\n"
+	amounts += "\n[right]%s $[/right]\n" % _format_money(revenue)
+	report += "\n"
+	amounts += "\n"
+	report += "Base salaries\nShift wages\n\n\nNet balance\n\n"
+	amounts += "[right]-%s $[/right]\n[right]-%s $[/right]\n\n[right]------[/right]\n[right]%s %s $[/right]\n[right]------[/right]\n" % [
 		_format_money(base_salary),
 		_format_money(hourly_wages),
 		"+" if result >= 0 else "−",
@@ -43,10 +59,8 @@ func set_settlement(day_balance:DayBalance) -> void:
 				staff_name = "Staff member"
 			staff_name = staff_name.replace("[", "[lb]")
 			var shift_pay := assignment.staff.hourly_salary * assignment.duration_hours 
-			report += "• %s  %02d:00–%02d:00  (%d hrs)\n" % [
+			report += "• %s   (%d hrs)\n" % [
 				staff_name,
-				assignment.start_hour,
-				assignment.get_end_hour(),
 				assignment.duration_hours
 			]
 			amounts += "[right]%s $[/right]\n" % _format_money(shift_pay)

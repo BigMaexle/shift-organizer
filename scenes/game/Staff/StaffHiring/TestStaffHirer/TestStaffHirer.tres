@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://s6jkg6ot0jsf" path="res://scenes/game/Staff/StaffHiring/StaffHirer.gd" id="1_na6ge"]
 [ext_resource type="Script" uid="uid://dlmuwa6foudtv" path="res://scripts/staff.gd" id="2_jerks"]
 [ext_resource type="Resource" uid="uid://bngqdqwnwcbrf" path="res://resources/employees/joe_average/JoeAverage.tres" id="3_jerks"]
+[ext_resource type="Resource" uid="uid://cjeqd3l1n6oeu" path="res://resources/employees/Sarah/sarah.tres" id="4_upgf3"]
 
 [resource]
 script = ExtResource("1_na6ge")
-staff_pool = Array[ExtResource("2_jerks")]([ExtResource("3_jerks")])
+staff_pool = Array[ExtResource("2_jerks")]([ExtResource("3_jerks"), ExtResource("4_upgf3")])
 metadata/_custom_type_script = "uid://s6jkg6ot0jsf"

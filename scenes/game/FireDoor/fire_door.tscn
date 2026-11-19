@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ppwwsw0ftevn"]
+
+[ext_resource type="Script" uid="uid://bejg7jj4cdp6j" path="res://scenes/game/FireDoor/fire_door.gd" id="1_mc6qs"]
+[ext_resource type="Texture2D" uid="uid://y616rsvt5rn3" path="res://scenes/game/FireDoor/FireDoor.png" id="1_usefg"]
+
+[node name="FireDoor" type="Control" unique_id=1273847263]
+custom_minimum_size = Vector2(25, 35)
+custom_maximum_size = Vector2(25, 35)
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_mc6qs")
+
+[node name="DoorShadow" type="Sprite2D" parent="." unique_id=210164718]
+position = Vector2(12, 18)
+texture = ExtResource("1_usefg")
+hframes = 2
+frame = 1
+
+[node name="Door" type="Sprite2D" parent="." unique_id=276498486]
+position = Vector2(12, 16)
+texture = ExtResource("1_usefg")
+hframes = 2

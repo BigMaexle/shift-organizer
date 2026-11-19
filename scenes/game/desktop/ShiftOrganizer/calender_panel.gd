@@ -22,7 +22,7 @@ var day_state: DayState
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	for i in range(2):
+	for i in range(3):
 		var new_shift: ShiftPanel = shiftPanelScene.instantiate()
 		shift_layer.add_child(new_shift)
 		new_shift.shift_moved.connect(_on_shift_panel_moved.bind(new_shift))
@@ -76,7 +76,6 @@ func try_assign_staff_at(staff:Staff,drop_position:Vector2):
 func _on_shiftpanel_cleared(shiftpanel:ShiftPanel):
 	if day_state:
 		day_state.remove_assignment_from_slot(shiftpanel.get_meta("slot_index"))
-		print("weg")
 		GlobalState.save()
 	SignalBus.update_all_UI.emit()
 	

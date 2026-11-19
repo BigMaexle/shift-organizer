@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://fkbufagwg2or"]
+
+[ext_resource type="PackedScene" uid="uid://6gdbfi0172ji" path="res://addons/maaacks_game_template/base/nodes/windows/popup_window_panel.tscn" id="1_cdmyp"]
+[ext_resource type="Script" uid="uid://djyu7ow08vnbd" path="res://scenes/windows/morale_change_window.gd" id="2_ak7mr"]
+
+[node name="MoraleChangeWindow" unique_id=343706911 instance=ExtResource("1_cdmyp")]
+custom_minimum_size = Vector2(300, 200)
+script = ExtResource("2_ak7mr")
+update_content = true
+title = "Daily morale changes"
+
+[node name="TitleLabel" parent="ContentContainer/BoxContainer/TitleMargin/BoxContainer" parent_id_path=PackedInt32Array(1788474031) index="0" unique_id=1049966061]
+text = "Daily morale changes"

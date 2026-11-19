@@ -18,6 +18,7 @@ var bounding_max_x: int
 @export var drag_color: Color = Color.CORAL
 @onready var panel: PanelContainer = $Calender/Panel
 @onready var employeepicture: TextureRect = $EmployeePictureMargin/Employeepicture
+@onready var name_label: Label = $NameLabel
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,7 +29,7 @@ func _ready() -> void:
 	
 	
 	time_slot.visible = false
-	
+	name_label.text = ""
 	
 	
 	pass # Replace with function body.
@@ -40,6 +41,7 @@ func set_assignment(new_assignment: ShiftAssignment, p_shift_size: int) -> void:
 	shift_size = p_shift_size
 	time_slot.size.x = shift_size
 	time_slot.visible=true
+	name_label.text = new_assignment.staff.name
 
 func clear_assignment() -> void:
 	if employee:
@@ -106,6 +108,7 @@ func free_employee_from_slot():
 	employeepicture.texture = empty_picture
 	employee = null
 	assignment = null
+	name_label.text = ""
 
 func _on_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("right_click") and employee:

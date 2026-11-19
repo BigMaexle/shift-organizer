@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Staff" format=3 uid="uid://cjeqd3l1n6oeu"]
+
+[ext_resource type="Texture2D" uid="uid://bg2cch4nqk2g4" path="res://scenes/game/Staff/StaffPotraits/Sarah.png" id="1_0a2q3"]
+[ext_resource type="Script" uid="uid://dlmuwa6foudtv" path="res://scripts/staff.gd" id="1_01wu3"]
+
+[resource]
+script = ExtResource("1_01wu3")
+ID = "SARA"
+name = "Sara"
+preferred_shift_hours = 3
+base_salary = 15
+hourly_salary = 8
+profile_picture = ExtResource("1_0a2q3")
+metadata/_custom_type_script = "uid://dlmuwa6foudtv"

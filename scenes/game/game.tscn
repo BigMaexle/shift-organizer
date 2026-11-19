@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bdlmqif21usmg"]
 
 [ext_resource type="Script" uid="uid://cyh0d64pfygbl" path="res://addons/maaacks_game_template/base/nodes/utilities/pause_menu_controller.gd" id="1_2a8rs"]
+[ext_resource type="AudioStream" uid="uid://cq6mmmtncu2jl" path="res://SFX/gone_fishin_by_memoraphile_CC0.mp3" id="1_4j704"]
 [ext_resource type="PackedScene" uid="uid://ccjvfj26tephu" path="res://scenes/windows/pause_menu.tscn" id="2_4j704"]
 [ext_resource type="Script" uid="uid://bbymrin0cm704" path="res://addons/maaacks_game_template/extras/scripts/level_loader.gd" id="3_kp23o"]
 [ext_resource type="Script" uid="uid://7umwy7xjrqi2" path="res://scripts/level_and_state_manager.gd" id="4_5jirj"]
@@ -9,11 +10,14 @@
 [ext_resource type="PackedScene" uid="uid://bswl26whyfdqy" path="res://scenes/windows/level_won_window.tscn" id="7_otnwt"]
 [ext_resource type="Script" uid="uid://wjq7li836lwj" path="res://addons/maaacks_game_template/extras/scripts/scene_lister.gd" id="8_3xj4h"]
 [ext_resource type="PackedScene" uid="uid://bylvh6psebf7h" path="res://addons/maaacks_scene_loader/base/nodes/loading_screen/loading_screen.tscn" id="9_5v6r0"]
+[ext_resource type="Script" uid="uid://b4gqgn4n4fpuw" path="res://scenes/game/day_runner.gd" id="11_kp23o"]
 
 [node name="Game" type="Node" unique_id=1262092417]
 
 [node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=986713811]
 process_mode = 3
+stream = ExtResource("1_4j704")
+volume_db = -5.0
 autoplay = true
 bus = &"Music"
 
@@ -44,3 +48,11 @@ directory = "res://scenes/game/levels"
 
 [node name="LevelLoadingScreen" parent="." unique_id=816430938 instance=ExtResource("9_5v6r0")]
 visible = false
+
+[node name="DayRunner" type="Node" parent="." unique_id=745941032]
+script = ExtResource("11_kp23o")
+
+[node name="HourTimer" type="Timer" parent="DayRunner" unique_id=1062554552]
+wait_time = 0.3
+
+[connection signal="timeout" from="DayRunner/HourTimer" to="DayRunner" method="_on_hour_timer_timeout"]

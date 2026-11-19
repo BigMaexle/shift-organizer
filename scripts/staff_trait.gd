@@ -1,0 +1,56 @@
+class_name StaffTrait
+extends Resource
+
+enum Category {
+	TIME,
+	COWORKER,
+}
+
+enum Type {
+	EARLYBIRD,
+	LONG_SLEEPER,
+	LONER,
+	HATES_STAFF_MEMBER,
+}
+
+
+@export var category: Category
+@export var type: Type
+@export var description: String:
+	get:
+		return get_description()
+var label: String:
+	get:
+		return get_label()
+
+@export var target_staff_id: String = ""
+
+func get_label() -> String:
+	match type:
+		Type.EARLYBIRD:
+			return "Early Bird"
+		Type.LONG_SLEEPER:
+			return "Long Sleeper"
+		Type.LONER:
+			return "Lonely Wolf"
+		Type.HATES_STAFF_MEMBER:
+			return "Dislikes Other Staffmember"
+	return "Unknown trait."
+
+func get_description() -> String:
+	match type:
+		Type.EARLYBIRD:
+			return "Dislikes afternoon shifts."
+		Type.LONG_SLEEPER:
+			return "Dislikes morning shifts."
+		Type.LONER:
+			return "Prefers working alone."
+		Type.HATES_STAFF_MEMBER:
+			return "Dislikes working with %s." % _get_target_staff_name()
+	return "Unknown trait."
+
+func _get_target_staff_name() -> String:
+	for staff in GameState.get_staff_list():
+		if staff != null and staff.ID == target_staff_id:
+			return staff.name
+	return "unbekanntem Staff"

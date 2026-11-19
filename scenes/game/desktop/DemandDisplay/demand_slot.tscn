@@ -2,19 +2,159 @@
 
 [ext_resource type="Script" uid="uid://cfm1b4r6btpe1" path="res://scenes/game/desktop/DemandDisplay/demand_slot.gd" id="1_ixrpy"]
 [ext_resource type="PackedScene" uid="uid://cq8pwy3nm32i8" path="res://scenes/game/demand/demand_block.tscn" id="2_ixrpy"]
+[ext_resource type="Texture2D" uid="uid://l5wa126naq84" path="res://scenes/game/desktop/DemandDisplay/DemandBox.png" id="3_y5l7h"]
+
+[sub_resource type="Animation" id="Animation_y5l7h"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlockSprite:offset:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BlockSprite:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BlockSprite:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BlockSprite:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gcmv1"]
+resource_name = "fail"
+length = 0.6
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlockSprite:offset:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 3, 0),
+"points": PackedFloat32Array(-0.31726503, 0, 0, 0.06666667, 0, -6.7089386, -0.06666666, -4.905237, 0.06666666, 4.905237, 44.5, -0.053028196, -28, 0, 0),
+"times": PackedFloat32Array(0, 0.2, 0.5)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BlockSprite:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.7764706, 0.3137255, 0.3529412, 1), Color(0.7764706, 0.3137255, 0.3529412, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BlockSprite:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.56666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.06981317007977318]
+}
+
+[sub_resource type="Animation" id="Animation_ast23"]
+resource_name = "suceed"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlockSprite:offset:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2),
+"points": PackedFloat32Array(0, -0.2493657, -4.3732657, 0.06666667, 1.1691706, -2.2496314, -0.04444445, 0, 0.06666667, 0, -3.1414926, -0.033333335, 0, 0.038888887, 0, 0, -0.02, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.13333334, 0.33333334, 0.5)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BlockSprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.3, 1.3), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BlockSprite:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.08726646259971647, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hgmg2"]
+_data = {
+&"RESET": SubResource("Animation_y5l7h"),
+&"fail": SubResource("Animation_gcmv1"),
+&"suceed": SubResource("Animation_ast23")
+}
 
 [node name="DemandSlot" type="Control" unique_id=367975523]
 custom_minimum_size = Vector2(20, 10)
 custom_maximum_size = Vector2(20, 10)
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 230.0
-offset_top = 155.0
-offset_right = -230.0
-offset_bottom = -155.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+offset_right = 20.0
+offset_bottom = 10.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
 script = ExtResource("1_ixrpy")
 DEMAND_BLOCK_SCENE = ExtResource("2_ixrpy")
+
+[node name="BlockSprite" type="Sprite2D" parent="." unique_id=1287714479]
+texture = ExtResource("3_y5l7h")
+hframes = 5
+frame = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=27641274]
+libraries/ = SubResource("AnimationLibrary_hgmg2")

@@ -8,6 +8,71 @@
 [ext_resource type="PackedScene" uid="uid://dx3f78lst8mhc" path="res://scenes/windows/day_settlement_window.tscn" id="5_1jy8b"]
 [ext_resource type="PackedScene" uid="uid://b8gd48pro8xqa" path="res://scenes/game/magnifying_glass/glass_object/magnifying_glass.tscn" id="7_pw852"]
 [ext_resource type="PackedScene" uid="uid://dojach600ik6i" path="res://scenes/windows/staff_inspector_window.tscn" id="8_1mphx"]
+[ext_resource type="PackedScene" uid="uid://ppwwsw0ftevn" path="res://scenes/game/FireDoor/fire_door.tscn" id="9_sgy7t"]
+[ext_resource type="PackedScene" uid="uid://ddofv78p81kvv" path="res://scenes/windows/fire_confirmation_window.tscn" id="10_6gcv2"]
+[ext_resource type="PackedScene" uid="uid://djd1otv7t1bd8" path="res://addons/maaacks_game_template/base/nodes/windows/popup_parent.tscn" id="11_2rm15"]
+[ext_resource type="PackedScene" uid="uid://fkbufagwg2or" path="res://scenes/windows/morale_change_window.tscn" id="12_a1mik"]
+
+[sub_resource type="Animation" id="Animation_2rm15"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/VBoxContainer/TitleMargin/TitleContainer/MoneyAmount:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/VBoxContainer/TitleMargin/TitleContainer/MoneyAmount:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_a1mik"]
+resource_name = "new_money"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/VBoxContainer/TitleMargin/TitleContainer/MoneyAmount:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.5, 1.5), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/VBoxContainer/TitleMargin/TitleContainer/MoneyAmount:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-10, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oqxrj"]
+_data = {
+&"RESET": SubResource("Animation_2rm15"),
+&"new_money": SubResource("Animation_a1mik")
+}
 
 [node name="Desktop" type="Control" unique_id=485172167]
 layout_mode = 3
@@ -52,7 +117,7 @@ layout_mode = 2
 [node name="DayLabel" type="Label" parent="MarginContainer/VBoxContainer/TitleMargin/TitleContainer" unique_id=429512387]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Day 1 - Morning"
+text = "Week 1 - Monday"
 
 [node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer/TitleMargin/TitleContainer" unique_id=511717061]
 layout_mode = 2
@@ -65,6 +130,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 offset_transform_enabled = true
+theme_override_font_sizes/font_size = 16
 text = "50$"
 horizontal_alignment = 2
 
@@ -83,22 +149,28 @@ offset_bottom = 243.0
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1868230344]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=305507966]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1868230344]
 layout_mode = 2
 
-[node name="HireEmployeeButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=455020275]
+[node name="HireEmployeeButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=455020275]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Hire Employee"
 
-[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=930426430]
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=930426430]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="NextDayButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2016744196]
+[node name="StartDayButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=2016744196]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Next Day"
+text = "Start Day"
 
 [node name="StaffCardHolder" parent="." unique_id=1147218870 instance=ExtResource("3_jt6od")]
 layout_mode = 1
@@ -106,6 +178,14 @@ offset_left = 135.0
 offset_top = 244.0
 offset_right = -145.0
 offset_bottom = -26.0
+
+[node name="FireDoor" parent="." unique_id=1273847263 instance=ExtResource("9_sgy7t")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 439.0
+offset_top = 235.0
+offset_right = 439.0
+offset_bottom = 235.0
 
 [node name="MagnifyingGlass" parent="." unique_id=2058002918 instance=ExtResource("7_pw852")]
 unique_name_in_owner = true
@@ -115,10 +195,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 141.0
-offset_top = -96.0
-offset_right = 191.0
-offset_bottom = -46.0
+offset_left = -29.0
+offset_top = -136.0
+offset_right = 21.0
+offset_bottom = -86.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -134,5 +214,44 @@ visible = false
 custom_minimum_size = Vector2(300, 200)
 layout_mode = 1
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/HireEmployeeButton" to="." method="_on_hire_employee_button_pressed"]
+[node name="FireConfirmationWindow" parent="." unique_id=1482267070 instance=ExtResource("10_6gcv2")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 160.0
+offset_top = 116.0
+offset_right = 324.0
+offset_bottom = 216.0
+grow_horizontal = 1
+grow_vertical = 1
+content_text = "Are you sure you want to fire %s?
+
+This will upset all your other employees!
+(-5 Morale all Staff)"
+parent_scene = ExtResource("11_2rm15")
+update_content = true
+title = "Fire Employee?"
+text = "Are you sure you want to fire %s?
+
+This will upset all your other employees!
+(-5 Morale all Staff)"
+close_button_text = "Cancel"
+
+[node name="MoraleChangeWindow" parent="." unique_id=1693828525 instance=ExtResource("12_a1mik")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+offset_left = -82.0
+offset_right = 82.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=599207371]
+libraries/ = SubResource("AnimationLibrary_oqxrj")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/HireEmployeeButton" to="." method="_on_hire_employee_button_pressed"]
 [connection signal="continue_pressed" from="DaySettlementWindow" to="." method="_on_settlement_continue_pressed"]
+[connection signal="closed" from="MoraleChangeWindow" to="." method="_on_morale_change_window_closed"]

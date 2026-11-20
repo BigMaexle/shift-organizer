@@ -5,7 +5,7 @@
 
 [node name="FireConfirmationWindow" unique_id=1482267070 instance=ExtResource("1_yvvxx")]
 script = ExtResource("2_26fbt")
-content_text = null
+content_text = ""
 confirm_button_text = "Fire!"
 parent_scene = null
 update_content = false

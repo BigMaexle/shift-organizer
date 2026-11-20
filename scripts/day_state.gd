@@ -35,6 +35,7 @@ func prepare_day(current_day:int):
 	setup_calculated.emit()
 	phase = Phase.PLANNING
 	pass
+	
 
 	
 func get_balance():

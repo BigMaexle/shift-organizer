@@ -172,10 +172,19 @@ static func proceed_to_morale() -> void:
 		return
 
 	var impacts := day.calculate_morale_impacts()
-	#todo => day.apply_morale_impacts()
+	state.apply_morale_impacts(impacts)
 	day.phase = DayState.Phase.MORALE
 	GlobalState.save()
 	state.morale_impacts_ready.emit(impacts)
+	
+static func apply_morale_impacts(impacts: Array[MoraleImpact]):
+	var state = get_or_create_state()
+	for impact in impacts:
+		for emp in state.employees:
+			if impact.staff_id == emp.ID:
+				emp.morale = emp.morale + impact.amount
+	SignalBus.update_all_UI.emit()
+		
 	
 static func get_current_week() -> int:
 	return floori((get_current_day() - 1) / 7.0) + 1
@@ -201,6 +210,13 @@ static func fire_staff(emp:Staff) -> void:
 	game_state.employees.erase(emp)
 	GlobalState.save()
 	SignalBus.update_all_UI.emit()
+	
+static func get_staff_name_by_id(id) -> String:
+	var game_state := get_or_create_state()
+	for staff in game_state.employees:
+		if staff.ID == id:
+			return staff.name
+	return "UNKNOWN STAFF"
 #endregion
 
 #region Cash

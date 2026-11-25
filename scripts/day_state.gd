@@ -4,14 +4,17 @@ extends Resource
 
 signal setup_calculated
 signal working_day_started
+signal settlement_ready
+signal morale_impacts_ready(impacts: Array[MoraleImpact])
 
 enum Phase { 
-	SETUP, 
-	PLANNING, 
-	WORKING, 
-	SETTLEMENT,
-	MORALE,
-	SETTLED }
+	SETUP = 0,
+	NOTIFICATION = 6,
+	PLANNING = 1,
+	WORKING = 2,
+	SETTLEMENT = 3,
+	MORALE = 4,
+	SETTLED = 5 }
 
 @export var phase: Phase = Phase.SETUP
 @export var assignments: Array[ShiftAssignment] = []
@@ -23,6 +26,11 @@ var current_hour: int
 var end_hour: int = 12
 @export var morale_impacts: Array[MoraleImpact] = []
 @export var morale_impacts_applied: bool = false
+@export var notifications: Array[Notification] = []
+@export var notification_index: int = 0
+@export var unavailable_staff_for_day: Array[String]
+
+const OFF_REQUEST_CHANCE := 0.20
 
 func get_assignment_for_slot(slot_index: int) -> ShiftAssignment:
 	for assignment in assignments:
@@ -30,11 +38,135 @@ func get_assignment_for_slot(slot_index: int) -> ShiftAssignment:
 			return assignment
 	return null
 	
-func prepare_day(current_day:int):
+func prepare_day(current_day: int) -> void:
 	costumer_demand = DemandService.get_demand_for_day(current_day)
+	unavailable_staff_for_day = GameState.get_unavailable_staff_for_day(current_day)
+	for staff in get_sick_staff_for_the_day():
+		if not unavailable_staff_for_day.has(staff.ID):
+			unavailable_staff_for_day.append(staff.ID)
+		var notification := Notification.new()
+		notification.content = "%s: Sorry boss! cannot make it today *caugh* *caugh*." % staff.name
+		notifications.append(notification)
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	for staff in GameState.get_staff_list().duplicate():
+		if staff == null or staff.ID.is_empty():
+			continue
+		if staff.morale < 0:
+			var quit_notification := Notification.new()
+			quit_notification.is_quit = true
+			quit_notification.staff_id = staff.ID
+			quit_notification.content = "%s: I Quit!" % staff.name
+			notifications.append(quit_notification)
+			# Remove them immediately; the notification is only a report of the event.
+			GameState.quit_staff_by_id(staff.ID)
+			continue
+		if unavailable_staff_for_day.has(staff.ID):
+			continue
+		if rng.randf() < OFF_REQUEST_CHANCE:
+			var request := Notification.new()
+			request.is_off_request = true
+			request.staff_id = staff.ID
+			request.requested_day = current_day + 1
+			request.content = "%s: Could I have tomorrow off?" % staff.name
+			notifications.append(request)
 	setup_calculated.emit()
+	phase = Phase.NOTIFICATION
+
+func get_sick_staff_for_the_day() -> Array[Staff]:
+	var sick_staff: Array[Staff] = []
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	for staff in GameState.get_staff_list():
+		if staff == null or staff.ID.is_empty():
+			continue
+		if rng.randf() < staff.get_sick_chance():
+			sick_staff.append(staff)
+	return sick_staff
+
+func finish_notifications() -> bool:
+	if phase != Phase.NOTIFICATION:
+		return false
+	if notification_index < notifications.size():
+		return false
 	phase = Phase.PLANNING
-	pass
+	GlobalState.save()
+	return true
+
+func advance_notification() -> bool:
+	if phase != Phase.NOTIFICATION or notification_index >= notifications.size():
+		return false
+	var notification := notifications[notification_index]
+	if notification != null and notification.is_quit:
+		GameState.quit_staff_by_id(notification.staff_id)
+	notification_index += 1
+	GlobalState.save()
+	return true
+
+func decide_off_request(notification: Notification, granted: bool) -> void:
+	if notification == null or not notification.is_off_request:
+		return
+	if granted:
+		var game_state := GameState.get_or_create_state()
+		if game_state.staff_unavailability == null:
+			game_state.staff_unavailability = StaffUnavailableTimeTable.new()
+		var already_added := false
+		for entry in game_state.staff_unavailability.entries:
+			if entry != null and entry.staff_id == notification.staff_id and entry.day == notification.requested_day:
+				already_added = true
+				break
+		if not already_added:
+			var entry := StaffUnavailableEntry.new()
+			entry.staff_id = notification.staff_id
+			entry.day = notification.requested_day
+			game_state.staff_unavailability.entries.append(entry)
+	else:
+		for staff in GameState.get_staff_list():
+			if staff != null and staff.ID == notification.staff_id:
+				staff.morale -= Constants.OFF_REQUEST_DENIAL_MORALE_PENALTY
+				break
+	GlobalState.save()
+	SignalBus.update_all_UI.emit()
+
+func start_working() -> bool:
+	if phase != Phase.PLANNING:
+		return false
+	phase = Phase.WORKING
+	working_day_started.emit()
+	SignalBus.working_day_started.emit()
+	return true
+
+func advance_hour() -> bool:
+	if phase != Phase.WORKING:
+		return false
+	current_hour += 1
+	SignalBus.hour_advanced.emit()
+	if current_hour >= end_hour:
+		SignalBus.end_working_day.emit()
+		settle()
+	return true
+
+func settle() -> bool:
+	if phase != Phase.WORKING:
+		return false
+	var balance := calculate_balance()
+	GameState.set_cash(GameState.get_cash() + balance)
+	phase = Phase.SETTLEMENT
+	GlobalState.save()
+	settlement_ready.emit()
+	GameState.get_or_create_state().settlement_ready.emit()
+	return true
+
+func apply_morale() -> bool:
+	if phase != Phase.SETTLEMENT:
+		return false
+	var impacts := calculate_morale_impacts()
+	GameState.apply_morale_impacts(impacts)
+	phase = Phase.MORALE
+	GlobalState.save()
+	morale_impacts_ready.emit(impacts)
+	GameState.get_or_create_state().morale_impacts_ready.emit(impacts)
+	return true
 	
 
 	

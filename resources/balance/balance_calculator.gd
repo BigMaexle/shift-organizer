@@ -1,8 +1,6 @@
 class_name BalanceCalculator 
 extends Node
 
-const REVENUE_PER_DEMAND_BLOCK: int = 20
-
 var current_balance: DayBalance
 
 
@@ -14,7 +12,7 @@ func calculate_hourly_wages() -> int:
 	for assignment in current_balance.assignments:
 		if assignment == null or assignment.staff == null:
 			continue
-		total += assignment.staff.hourly_salary * assignment.duration_hours
+		total += (Constants.BASE_HOURLY_WAGE + assignment.staff.hourly_salary) * assignment.duration_hours
 	return roundi(total)
 
 func calculate_total_base_salary() -> int:
@@ -23,7 +21,7 @@ func calculate_total_base_salary() -> int:
 	var total := 0
 	for staff in current_balance.staffList:
 		if staff != null:
-			total += staff.base_salary
+			total += Constants.BASE_DAILY_STAFF_SALARY + staff.base_salary
 	return total
 
 func calculate_total_wages() -> int:
@@ -70,7 +68,7 @@ func calculate_revenue_breakdown() -> Array[Dictionary]:
 			breakdown.append({
 				"demand": demand_level,
 				"hours": hours,
-				"revenue": hours * fulfilled_staff * REVENUE_PER_DEMAND_BLOCK
+				"revenue": hours * fulfilled_staff * Constants.BASE_DEMAND_BLOCK_REVENUE
 			})
 	return breakdown
 

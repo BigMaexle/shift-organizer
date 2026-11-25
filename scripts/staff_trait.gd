@@ -11,6 +11,8 @@ enum Type {
 	LONG_SLEEPER,
 	LONER,
 	HATES_STAFF_MEMBER,
+	HIGH_SICK_CHANCE,
+	NO_SICK_CHANCE,
 }
 
 
@@ -35,6 +37,10 @@ func get_label() -> String:
 			return "Lonely Wolf"
 		Type.HATES_STAFF_MEMBER:
 			return "Dislikes Other Staffmember"
+		Type.HIGH_SICK_CHANCE:
+			return "Often Sick"
+		Type.NO_SICK_CHANCE:
+			return "Never Sick"
 	return "Unknown trait."
 
 func get_description() -> String:
@@ -47,6 +53,10 @@ func get_description() -> String:
 			return "Prefers working alone."
 		Type.HATES_STAFF_MEMBER:
 			return "Dislikes working with %s." % _get_target_staff_name()
+		Type.HIGH_SICK_CHANCE:
+			return "Has double chance of calling in sick."
+		Type.NO_SICK_CHANCE:
+			return "Never calls in sick."
 	return "Unknown trait."
 
 func _get_target_staff_name() -> String:

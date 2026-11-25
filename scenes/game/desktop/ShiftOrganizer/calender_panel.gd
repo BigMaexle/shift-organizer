@@ -66,6 +66,10 @@ func _render_day_state() -> void:
 			shift_panel.clear_assignment()
 
 func try_assign_staff_at(staff:Staff,drop_position:Vector2):
+	if staff == null or not GameState.get_staff_list().has(staff):
+		return false
+	if GameState.get_current_day_state().unavailable_staff_for_day.has(staff.ID):
+		return false
 	for shift_panel in shiftpanels:
 		if shift_panel.get_global_rect().has_point(drop_position):
 			if shift_panel.assignment == null:

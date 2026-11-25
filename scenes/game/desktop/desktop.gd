@@ -2,7 +2,6 @@ class_name Desktop
 extends Control
 
 const DAY_SETTLEMENT_WINDOW_SCENE: PackedScene = preload("res://scenes/windows/day_settlement_window.tscn")
-
 @onready var day_label: Label = %DayLabel
 @onready var start_day_button: Button = %StartDayButton
 @onready var staff_card_holder: StaffCardHolder = $StaffCardHolder
@@ -16,6 +15,7 @@ const DAY_SETTLEMENT_WINDOW_SCENE: PackedScene = preload("res://scenes/windows/d
 @onready var fire_door: FireDoor = %FireDoor
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var morale_change_window: MoraleChangeWindow = %MoraleChangeWindow
+@onready var notification_window: NotificationWindow = %NotificationWindow
 
 var current_money: int
 
@@ -29,8 +29,11 @@ func _ready() -> void:
 	GameState.get_or_create_state().current_day_state_changed.connect(_update_UI)
 	GameState.get_or_create_state().settlement_ready.connect(show_settlement)
 	GameState.get_or_create_state().morale_impacts_ready.connect(show_morale_impact_window)
+	GameState.get_or_create_state().current_day_state_changed.connect(_show_day_notifications)
+	notification_window.off_request_decided.connect(_on_off_request_decided)
 	SignalBus.update_all_UI.connect(_update_UI)
 	_update_UI()
+	_show_day_notifications()
 	
 func _update_UI(staff: Staff = null):
 	var current_demand = GameState.get_or_create_state().get_current_day_state().costumer_demand
@@ -38,6 +41,34 @@ func _update_UI(staff: Staff = null):
 	_update_StaffCards()
 	_update_day_label()
 	_update_money_label()
+
+func _show_day_notifications() -> void:
+	var day_state := GameState.get_current_day_state()
+	if day_state.phase != DayState.Phase.NOTIFICATION:
+		return
+	if day_state.notification_index >= day_state.notifications.size():
+		if day_state.finish_notifications():
+			_update_UI()
+		return
+	notification_window.display_notification(
+		day_state.notifications[day_state.notification_index],
+		day_state.notification_index,
+		day_state.notifications.size()
+	)
+	notification_window.show()
+
+func _advance_day_notification() -> void:
+	var day_state := GameState.get_current_day_state()
+	if day_state.advance_notification():
+		if day_state.finish_notifications():
+			_update_UI()
+		else:
+			_show_day_notifications()
+
+func _on_off_request_decided(granted: bool) -> void:
+	var day_state := GameState.get_current_day_state()
+	if day_state.notification_index < day_state.notifications.size():
+		day_state.decide_off_request(day_state.notifications[day_state.notification_index], granted)
 	
 func lock_UI():
 	pass
@@ -51,10 +82,7 @@ func _on_staff_returned(staff:Staff):
 	
 func _update_StaffCards():
 	var free_staff = _get_non_planned_staff()
-	for staff in free_staff:
-		var id = staff.ID
-		if not staff_card_holder.staff_is_in_hand(id):
-			staff_card_holder.add_staff(staff)
+	staff_card_holder.update_staff_cards(free_staff)
 	
 func _get_non_planned_staff() -> Array[Staff]:
 	var free_staff: Array[Staff] = []
@@ -82,7 +110,7 @@ func _on_staff_card_dropped(staff: Staff,drop_position:Vector2):
 		
 	var success_on_fire = fire_door.staff_card_on_door(drop_position)
 	if success_on_fire:
-		fire_confirmation_window.text = fire_confirmation_window.content_text %[staff.name]
+		fire_confirmation_window.text = fire_confirmation_window.content_text %[staff.name,Constants.STAFF_FIRING_MORALE_PENALTY]
 		fire_confirmation_window.set_staff_ref(staff)
 		fire_confirmation_window.show()
 		staff_card_holder.card_on_valid_pos_dropped(true)

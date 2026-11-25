@@ -21,6 +21,7 @@ buses/default_bus_layout="uid://dy6njylfc6bou"
 
 [autoload]
 
+Constants="*res://scripts/constants.gd"
 MusicController="*uid://r5t485lr3p7t"
 SceneLoader="*uid://cpehcs7n5c62p"
 UISoundController="*uid://cc37235kj4384"
@@ -34,6 +35,12 @@ replace_strings=Dictionary[String, String]({
 "StateExample": "State"
 })
 copy_path="res://"
+
+[debug]
+
+staff_unavailability_enabled=false
+staff_unavailability_probability=1.0
+staff_unavailability_entries=[]
 
 [display]
 

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cemes0o3mu3i1" path="res://scenes/game/Staff/StaffPotraits/empty_picture.png" id="4_s4kmc"]
 
 [node name="StaffCard" type="Control" unique_id=1262310252]
+modulate = Color(0, 0, 0, 0.16470589)
 custom_minimum_size = Vector2(50, 80)
 custom_maximum_size = Vector2(50, 80)
 layout_mode = 3

@@ -41,8 +41,8 @@ func _create_shift_section(employee: Staff) -> String:
 
 func _create_salary_section(employee: Staff) -> String:
 	return "Base salary: $%d / day\nHourly salary: $%d / hour" % [
-		employee.base_salary,
-		employee.hourly_salary,
+		Constants.BASE_DAILY_STAFF_SALARY + employee.base_salary,
+		Constants.BASE_HOURLY_WAGE + employee.hourly_salary,
 	]
 
 func _create_morale_section(employee: Staff) -> String:

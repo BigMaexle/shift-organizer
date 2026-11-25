@@ -1,0 +1,35 @@
+@tool
+class_name NotificationWindow
+extends PopupWindowPanel
+
+signal off_request_decided(granted: bool)
+
+var _off_buttons: Array[Button] = []
+
+func display_notification(notification: Notification, index: int, total: int) -> void:
+	title = "Notification %d of %d" % [index + 1, total]
+	close_button_text = "Continue"
+	text = "" if notification == null else notification.content.replace("[", "[lb]")
+	_clear_off_buttons()
+	if notification != null and notification.is_off_request:
+		close_button.hide()
+		_add_off_button("Approve", true)
+		_add_off_button("Deny", false)
+	else:
+		close_button.show()
+
+func _add_off_button(label: String, granted: bool) -> void:
+	var button := Button.new()
+	button.text = label
+	button.pressed.connect(func():
+		off_request_decided.emit(granted)
+		close()
+	)
+	menu_buttons.add_child(button)
+	_off_buttons.append(button)
+
+func _clear_off_buttons() -> void:
+	for button in _off_buttons:
+		if is_instance_valid(button):
+			button.queue_free()
+	_off_buttons.clear()

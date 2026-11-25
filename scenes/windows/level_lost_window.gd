@@ -6,6 +6,8 @@ signal main_menu_pressed
 
 func _ready() -> void:
 	super._ready()
+	text = "Game over!\n\nYou couldn't pay the rent! too bad!\n\n"\
+	+"you made it to day: %d" % GameState.get_or_create_state().current_day
 	if OS.has_feature("web"):
 		%ExitButton.hide()
 

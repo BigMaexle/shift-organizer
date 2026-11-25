@@ -100,6 +100,7 @@ static func reset() -> void:
 	
 signal on_working_day_finished
 signal current_day_state_changed
+signal level_lost
 @export var current_day: int = 1
 
 static func get_current_day() -> int:
@@ -109,12 +110,16 @@ static func start_new_day() -> void:
 	var game_state := get_or_create_state()
 	var day := DayState.new()
 	day.prepare_day(game_state.current_day)
+	day.rent_unpaid.connect(game_state._on_rent_unpaid)
 
 	game_state.current_day_state = day
 	GlobalState.save()
 	game_state.current_day_state_changed.emit()
 	SignalBus.new_day.emit()
 	SignalBus.update_all_UI.emit()
+
+func _on_rent_unpaid() -> void:
+	level_lost.emit()
 
 static func get_current_day_state() -> DayState:
 	var game_state := get_or_create_state()

@@ -35,6 +35,7 @@ script = ExtResource("4_5jirj")
 level_loader = NodePath("../LevelLoader")
 starting_level_path = "uid://dsemk8p37tibd"
 scene_lister = NodePath("SceneLister")
+main_menu_scene_path = "uid://dhgdx5glutd5s"
 game_won_scene = ExtResource("5_vaxfo")
 level_lost_scene = ExtResource("6_ftsea")
 level_won_scene = ExtResource("7_otnwt")

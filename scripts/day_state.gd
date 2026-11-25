@@ -5,6 +5,7 @@ extends Resource
 signal setup_calculated
 signal working_day_started
 signal settlement_ready
+signal rent_unpaid
 signal morale_impacts_ready(impacts: Array[MoraleImpact])
 
 enum Phase { 
@@ -41,6 +42,7 @@ func get_assignment_for_slot(slot_index: int) -> ShiftAssignment:
 func prepare_day(current_day: int) -> void:
 	costumer_demand = DemandService.get_demand_for_day(current_day)
 	unavailable_staff_for_day = GameState.get_unavailable_staff_for_day(current_day)
+	_add_rent_notification(current_day)
 	for staff in get_sick_staff_for_the_day():
 		if not unavailable_staff_for_day.has(staff.ID):
 			unavailable_staff_for_day.append(staff.ID)
@@ -73,6 +75,26 @@ func prepare_day(current_day: int) -> void:
 	setup_calculated.emit()
 	phase = Phase.NOTIFICATION
 
+func _add_rent_notification(current_day: int) -> void:
+	var weekday := ((current_day - 1) % 7) + 1
+	var notification := Notification.new()
+
+	match weekday:
+		5:
+			notification.content = "Rent is due in 3 days!"
+		7:
+			notification.content = "Rent is due tomorrow!"
+		1:
+			# Day 1 is the starting day; rent is due every following Monday.
+			if current_day == 1:
+				return
+			notification.is_rent_payment = true
+			notification.content = "Rent is due: $%d." % Constants.RENT_COST
+		_:
+			return
+
+	notifications.append(notification)
+
 func get_sick_staff_for_the_day() -> Array[Staff]:
 	var sick_staff: Array[Staff] = []
 	var rng := RandomNumberGenerator.new()
@@ -99,6 +121,11 @@ func advance_notification() -> bool:
 	var notification := notifications[notification_index]
 	if notification != null and notification.is_quit:
 		GameState.quit_staff_by_id(notification.staff_id)
+	if notification != null and notification.is_rent_payment:
+		if GameState.get_cash() >= Constants.RENT_COST:
+			GameState.set_cash(GameState.get_cash() - Constants.RENT_COST)
+		else:
+			rent_unpaid.emit()
 	notification_index += 1
 	GlobalState.save()
 	return true

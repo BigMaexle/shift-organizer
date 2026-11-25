@@ -19,7 +19,9 @@ func get_random_staff_member() -> Staff:
 			available_staff.append(staff)
 
 	if not available_staff.is_empty():
-		return available_staff.pick_random()
+		var picked_staff: Staff = available_staff.pick_random()
+		picked_staff.morale = 100
+		return picked_staff
 
 	# All pool members are hired. Return a separate resource so changing its ID
 	# does not change the original staff member stored in the pool.

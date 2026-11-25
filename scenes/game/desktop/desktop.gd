@@ -16,6 +16,7 @@ const DAY_SETTLEMENT_WINDOW_SCENE: PackedScene = preload("res://scenes/windows/d
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var morale_change_window: MoraleChangeWindow = %MoraleChangeWindow
 @onready var notification_window: NotificationWindow = %NotificationWindow
+@onready var hire_employee_button: Button = %HireEmployeeButton
 
 var current_money: int
 
@@ -41,6 +42,7 @@ func _update_UI(staff: Staff = null):
 	_update_StaffCards()
 	_update_day_label()
 	_update_money_label()
+	_update_hiring_button_text()
 
 func _show_day_notifications() -> void:
 	var day_state := GameState.get_current_day_state()
@@ -159,6 +161,15 @@ func _update_money_label() -> void:
 	money_amount.text = "%3d $"%current_money
 	if old_money != current_money:
 		animation_player.play("new_money")
+		
+func _update_hiring_button_text():
+	var hired_staff_count := GameState.get_staff_list().size()
+	var hiring_cost: int
+	if hired_staff_count < Constants.STAFF_HIRING_COSTS.size():
+		hiring_cost = Constants.STAFF_HIRING_COSTS[hired_staff_count]
+	else:
+		hiring_cost = Constants.STAFF_HIRING_COSTS.max()
+	hire_employee_button.text = "Hire new\nemployee\n - %02d$ - " %hiring_cost
 
 
 func _on_hire_employee_button_pressed() -> void:
@@ -166,11 +177,26 @@ func _on_hire_employee_button_pressed() -> void:
 		push_warning("No StaffHirer is assigned to the Desktop.")
 		return
 
+	var hired_staff_count := GameState.get_staff_list().size()
+	var hiring_cost: int
+	if hired_staff_count < Constants.STAFF_HIRING_COSTS.size():
+		hiring_cost = Constants.STAFF_HIRING_COSTS[hired_staff_count]
+	else:
+		hiring_cost = Constants.STAFF_HIRING_COSTS.max()
+	
+	
+	
+	if GameState.get_cash() < hiring_cost:
+		push_warning("Not enough money to hire this employee.")
+		animation_player.play("money_wiggle")
+		return
+
 	var new_staff := staff_hirer.get_random_staff_member()
 	if new_staff == null:
 		push_warning("The StaffHirer has no staff in its pool.")
 		return
 
+	GameState.set_cash(GameState.get_cash() - hiring_cost)
 	GameState.add_staff(new_staff)
 	SignalBus.update_all_UI.emit()
 

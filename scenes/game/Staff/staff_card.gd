@@ -6,6 +6,7 @@ extends Control
 @onready var profile_picture: Sprite2D = %ProfilePicture
 @onready var employee_name: Label = %Name
 @onready var morale: Label = %Morale
+@onready var off_label: Label = %OffLabel
 
 signal is_being_dragged
 signal stop_being_dragged
@@ -23,7 +24,7 @@ var offset: Vector2
 var available = true:
 	set(value):
 		available = value
-		if not value: 
+		if not value:
 			modulate = Color(0.3,0.3,0.3)
 		if value:
 			modulate = Color.WHITE
@@ -44,7 +45,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if dragged:
 		global_position = get_global_mouse_position() - offset
-		
+
 func update_info(staff: Staff):
 	employee = staff
 	employee_name.text = employee.name
@@ -57,16 +58,18 @@ func update_info(staff: Staff):
 
 func set_available(value: bool):
 	available = value
+	if off_label:
+		off_label.visible = not value
 
 func _on_drag_area_button_down() -> void:
 	dragged =  true
 	offset_transform_scale = Vector2.ONE * 1.3
 	offset = get_global_mouse_position() - global_position
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	
+
 func move_back_to_place():
 	position = Vector2.ZERO
-	
+
 
 
 

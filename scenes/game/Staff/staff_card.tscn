@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://cemes0o3mu3i1" path="res://scenes/game/Staff/StaffPotraits/empty_picture.png" id="4_s4kmc"]
 
 [node name="StaffCard" type="Control" unique_id=1262310252]
-modulate = Color(0, 0, 0, 0.16470589)
 custom_minimum_size = Vector2(50, 80)
 custom_maximum_size = Vector2(50, 80)
 layout_mode = 3
@@ -77,6 +76,17 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Morale"
 horizontal_alignment = 1
+
+[node name="OffLabel" type="Label" parent="." unique_id=67292944]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.000002
+offset_top = 62.0
+offset_right = 61.0
+offset_bottom = 87.0
+rotation = -1.1759993
+theme_override_font_sizes/font_size = 24
+text = "OFF"
 
 [connection signal="button_down" from="DragArea" to="." method="_on_drag_area_button_down"]
 [connection signal="button_up" from="DragArea" to="." method="_on_drag_area_button_up"]

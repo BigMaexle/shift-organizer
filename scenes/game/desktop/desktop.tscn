@@ -40,6 +40,32 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0, 0)]
 }
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MarginContainer/VBoxContainer/TitleMargin/TitleContainer/MoneyAmount:offset_transform_rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_oqxrj"]
+resource_name = "money_wiggle"
+length = 0.3
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/VBoxContainer/TitleMargin/TitleContainer/MoneyAmount:offset_transform_rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0, 2),
+"points": PackedFloat32Array(0, -0.2499801, -11.063878, 0.06666667, 0.26948255, 0.24620943, -0.04436203, 0.10674103, 0.03333333, -0.08020449, -0.52762187, -0.03333333, 0.0534696, 0, 0, 0, -0.01666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.13333334, 0.2, 0.3)
+}
 
 [sub_resource type="Animation" id="Animation_a1mik"]
 resource_name = "new_money"
@@ -72,6 +98,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_oqxrj"]
 _data = {
 &"RESET": SubResource("Animation_2rm15"),
+&"money_wiggle": SubResource("Animation_oqxrj"),
 &"new_money": SubResource("Animation_a1mik")
 }
 
@@ -162,7 +189,7 @@ layout_mode = 2
 [node name="HireEmployeeButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=455020275]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Hire Employee"
+text = "Hire Employee -20$"
 
 [node name="Control" type="Control" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=930426430]
 layout_mode = 2

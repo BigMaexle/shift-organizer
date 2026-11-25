@@ -5,6 +5,7 @@ extends Node
 func _ready() -> void:
 	SignalBus.working_day_started.connect(start_day_timer)
 	SignalBus.end_working_day.connect(stop_day_timer)
+	hour_timer.wait_time = Constants.HOUR_SPEED
 
 func start_day_timer():
 	hour_timer.start()

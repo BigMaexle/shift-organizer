@@ -21,13 +21,13 @@ enum Type {
 @export var description: String:
 	get:
 		return get_description()
-var label: String:
+var title: String:
 	get:
-		return get_label()
+		return get_title()
 
 @export var target_staff_id: String = ""
 
-func get_label() -> String:
+func get_title() -> String:
 	match type:
 		Type.EARLYBIRD:
 			return "Early Bird"

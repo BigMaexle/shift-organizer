@@ -13,3 +13,9 @@ func get_checkpoint_level_path() -> String:
 	if not state_level_path.is_empty():
 		return state_level_path
 	return super.get_checkpoint_level_path()
+
+func _ready() -> void:
+	var game_state := GameState.get_or_create_state()
+	if not game_state.level_lost.is_connected(_on_level_lost):
+		game_state.level_lost.connect(_on_level_lost)
+	super._ready()

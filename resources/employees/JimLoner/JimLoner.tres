@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Staff" format=3 uid="uid://caesnww6ivhlu"]
+
+[ext_resource type="Texture2D" uid="uid://c6pyn4af4r2h2" path="res://scenes/game/Staff/StaffPotraits/jim.png" id="1_0scko"]
+[ext_resource type="Script" uid="uid://dlmuwa6foudtv" path="res://scripts/staff.gd" id="1_gkgeb"]
+[ext_resource type="Script" uid="uid://dsq61a2cmwg7b" path="res://scripts/staff_trait.gd" id="2_0scko"]
+
+[sub_resource type="Resource" id="Resource_0otgw"]
+script = ExtResource("2_0scko")
+category = 1
+type = 2
+metadata/_custom_type_script = "uid://dsq61a2cmwg7b"
+
+[sub_resource type="Resource" id="Resource_6jwbw"]
+script = ExtResource("2_0scko")
+category = 2
+type = 5
+metadata/_custom_type_script = "uid://dsq61a2cmwg7b"
+
+[resource]
+script = ExtResource("1_gkgeb")
+ID = "JIM"
+name = "Jim"
+preferred_shift_hours = 5
+traits = Array[ExtResource("2_0scko")]([SubResource("Resource_0otgw"), SubResource("Resource_6jwbw")])
+profile_picture = ExtResource("1_0scko")
+metadata/_custom_type_script = "uid://dlmuwa6foudtv"

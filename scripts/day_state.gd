@@ -72,6 +72,9 @@ func prepare_day(current_day: int) -> void:
 			request.requested_day = current_day + 1
 			request.content = "%s: Could I have tomorrow off?" % staff.name
 			notifications.append(request)
+	var tutorial_notification := TutorialDirector.get_notification_for_day(current_day)
+	if tutorial_notification != null:
+		notifications.push_front(tutorial_notification)
 	setup_calculated.emit()
 	phase = Phase.NOTIFICATION
 
@@ -119,6 +122,8 @@ func advance_notification() -> bool:
 	if phase != Phase.NOTIFICATION or notification_index >= notifications.size():
 		return false
 	var notification := notifications[notification_index]
+	if notification != null and not notification.tutorial_step_id.is_empty():
+		TutorialDirector.complete_step(notification.tutorial_step_id)
 	if notification != null and notification.is_quit:
 		GameState.quit_staff_by_id(notification.staff_id)
 	if notification != null and notification.is_rent_payment:

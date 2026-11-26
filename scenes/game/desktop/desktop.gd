@@ -33,6 +33,7 @@ func _ready() -> void:
 	GameState.get_or_create_state().current_day_state_changed.connect(_show_day_notifications)
 	notification_window.off_request_decided.connect(_on_off_request_decided)
 	SignalBus.update_all_UI.connect(_update_UI)
+	SignalBus.on_right_click_on_card.connect(_display_card_info)
 	_update_UI()
 	_show_day_notifications()
 	
@@ -191,13 +192,14 @@ func _on_hire_employee_button_pressed() -> void:
 		animation_player.play("money_wiggle")
 		return
 
-	var new_staff := staff_hirer.get_random_staff_member()
+	var new_staff := staff_hirer.get_staff_member_for_hire()
 	if new_staff == null:
 		push_warning("The StaffHirer has no staff in its pool.")
 		return
 
 	GameState.set_cash(GameState.get_cash() - hiring_cost)
 	GameState.add_staff(new_staff)
+	TutorialDirector.on_staff_hired(new_staff)
 	SignalBus.update_all_UI.emit()
 
 
@@ -205,3 +207,11 @@ func _on_morale_change_window_closed() -> void:
 	GameState.close_day()
 	_update_day_label()
 	pass # Replace with function body.
+	
+func _display_card_info(card:StaffCard):
+	staff_inspector_window.display_employee(card.employee)
+	staff_inspector_window.show()
+	
+func _input(event: InputEvent) -> void:
+	if event.is_action("DEBUG_CHEAT_ADD_MONEY"):
+		GameState.set_cash(1000)

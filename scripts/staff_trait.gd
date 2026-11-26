@@ -4,6 +4,7 @@ extends Resource
 enum Category {
 	TIME,
 	COWORKER,
+	SICK,
 }
 
 enum Type {
@@ -13,6 +14,7 @@ enum Type {
 	HATES_STAFF_MEMBER,
 	HIGH_SICK_CHANCE,
 	NO_SICK_CHANCE,
+	NOT_ALONE,
 }
 
 
@@ -29,10 +31,12 @@ var title: String:
 
 func get_title() -> String:
 	match type:
+		Type.NOT_ALONE:
+			return "Afraid Alone"
 		Type.EARLYBIRD:
 			return "Early Bird"
 		Type.LONG_SLEEPER:
-			return "Long Sleeper"
+			return "Night Owl"
 		Type.LONER:
 			return "Lonely Wolf"
 		Type.HATES_STAFF_MEMBER:
@@ -40,15 +44,15 @@ func get_title() -> String:
 		Type.HIGH_SICK_CHANCE:
 			return "Often Sick"
 		Type.NO_SICK_CHANCE:
-			return "Never Sick"
+			return "Out of Steel"
 	return "Unknown trait."
 
 func get_description() -> String:
 	match type:
 		Type.EARLYBIRD:
-			return "Dislikes afternoon shifts."
+			return "Dislikes afternoon shifts. (after 12PM)"
 		Type.LONG_SLEEPER:
-			return "Dislikes morning shifts."
+			return "Dislikes morning shifts. (before 12PM)"
 		Type.LONER:
 			return "Prefers working alone."
 		Type.HATES_STAFF_MEMBER:
@@ -57,6 +61,8 @@ func get_description() -> String:
 			return "Has double chance of calling in sick."
 		Type.NO_SICK_CHANCE:
 			return "Never calls in sick."
+		Type.NOT_ALONE:
+			return "Does not want to work alone"
 	return "Unknown trait."
 
 func _get_target_staff_name() -> String:

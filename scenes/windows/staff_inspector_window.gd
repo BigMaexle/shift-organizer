@@ -54,6 +54,8 @@ func _create_traits_section(traits: Array[StaffTrait]) -> String:
 	for t in traits:
 		if t == null:
 			continue
+		if not t.title:
+			continue
 		trait_descriptions.append(_escape_bbcode(t.title+" - "+t.description))
 
 	if trait_descriptions.is_empty():

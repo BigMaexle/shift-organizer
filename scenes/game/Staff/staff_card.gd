@@ -7,9 +7,11 @@ extends Control
 @onready var employee_name: Label = %Name
 @onready var morale: Label = %Morale
 @onready var off_label: Label = %OffLabel
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 signal is_being_dragged
 signal stop_being_dragged
+signal on_right_click(card:StaffCard)
 
 var dragged: bool = false:
 	set(new_value):
@@ -33,6 +35,7 @@ var available = true:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	animation_player.play("entry")
 	if employee == null:
 			return
 
@@ -62,10 +65,13 @@ func set_available(value: bool):
 		off_label.visible = not value
 
 func _on_drag_area_button_down() -> void:
-	dragged =  true
-	offset_transform_scale = Vector2.ONE * 1.3
-	offset = get_global_mouse_position() - global_position
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		dragged =  true
+		offset_transform_scale = Vector2.ONE * 1.3
+		offset = get_global_mouse_position() - global_position
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		SignalBus.on_right_click_on_card.emit(self)
 
 func move_back_to_place():
 	position = Vector2.ZERO

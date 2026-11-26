@@ -4,13 +4,30 @@ extends Control
 signal staff_card_dropped(staff: Staff, drop_position: Vector2)
 
 @export var card_scene: PackedScene
-@onready var cards: HBoxContainer = %Cards
+const CARD_WIDTH := 50.0
+const MAX_UNOVERLAPPED_WIDTH := 200.0
+@onready var cards: Control = %Cards
 
 
 var dragged_card: StaffCard
 
 func _ready():
-	pass
+	cards.resized.connect(_arrange_cards)
+	cards.child_order_changed.connect(_arrange_cards)
+	_arrange_cards()
+
+func _arrange_cards() -> void:
+	var card_count := cards.get_child_count()
+	if card_count == 0:
+		return
+
+	var spacing := CARD_WIDTH
+	if card_count > 5:
+		spacing = MAX_UNOVERLAPPED_WIDTH / float(card_count - 1)
+
+	for index in range(card_count):
+		var card := cards.get_child(index) as Control
+		card.position = Vector2(index * spacing, 0)
 
 func staff_is_in_hand(id):
 	var is_in_hand_flag = false
@@ -22,7 +39,7 @@ func staff_is_in_hand(id):
 func card_on_valid_pos_dropped(success: bool):
 	if not success:
 		dragged_card.move_back_to_place()
-		cards.queue_sort()
+		_arrange_cards()
 	if success:
 		dragged_card.queue_free()
 	dragged_card = null
@@ -38,6 +55,7 @@ func add_staff(staff: Staff) -> void:
 	cards.add_child(card)
 	card.is_being_dragged.connect(note_dragged_card)
 	card.stop_being_dragged.connect(on_card_stopped_dragged)
+	_arrange_cards()
 
 func note_dragged_card(card):
 	dragged_card = card

@@ -2,13 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://bg2cch4nqk2g4" path="res://scenes/game/Staff/StaffPotraits/Sarah.png" id="1_0a2q3"]
 [ext_resource type="Script" uid="uid://dlmuwa6foudtv" path="res://scripts/staff.gd" id="1_01wu3"]
+[ext_resource type="Script" uid="uid://dsq61a2cmwg7b" path="res://scripts/staff_trait.gd" id="3_14xcl"]
 
 [resource]
 script = ExtResource("1_01wu3")
 ID = "SARA"
 name = "Sara"
 preferred_shift_hours = 3
-base_salary = 15
-hourly_salary = 8
+hourly_salary = 3
 profile_picture = ExtResource("1_0a2q3")
 metadata/_custom_type_script = "uid://dlmuwa6foudtv"

@@ -4,11 +4,49 @@
 [ext_resource type="Texture2D" uid="uid://cemes0o3mu3i1" path="res://scenes/game/Staff/StaffPotraits/empty_picture.png" id="2_oud1d"]
 [ext_resource type="StyleBox" uid="uid://3djl3vkmbrol" path="res://assets/theme/art/red_button.tres" id="3_i5evq"]
 
+[sub_resource type="Animation" id="Animation_oud1d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_rpfyk"]
+resource_name = "assign"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.97, 0.99), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i5evq"]
+_data = {
+&"RESET": SubResource("Animation_oud1d"),
+&"assign": SubResource("Animation_rpfyk")
+}
+
 [node name="ShiftPanel" type="HBoxContainer" unique_id=426364791]
 custom_minimum_size = Vector2(0, 30)
 offset_right = 300.0
 offset_bottom = 30.0
 size_flags_horizontal = 3
+offset_transform_enabled = true
 script = ExtResource("1_oud1d")
 empty_picture = ExtResource("2_oud1d")
 drag_color = Color(1, 0.9137255, 0.88235295, 0.6901961)
@@ -62,6 +100,9 @@ theme_override_styles/panel = ExtResource("3_i5evq")
 layout_mode = 2
 size_flags_horizontal = 2
 text = "Sarah"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2056211002]
+libraries/ = SubResource("AnimationLibrary_i5evq")
 
 [connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]

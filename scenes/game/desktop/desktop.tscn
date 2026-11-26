@@ -4,10 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://uo5ltkph378j" path="res://scenes/game/desktop/ShiftOrganizer/calender_panel.tscn" id="2_66xxs"]
 [ext_resource type="Texture2D" uid="uid://dqilg118yevax" path="res://assets/background/Desktop.png" id="3_5e8yl"]
 [ext_resource type="PackedScene" uid="uid://cl8srydh513c" path="res://scenes/game/Staff/StaffHolder/staff_holder.tscn" id="3_jt6od"]
-[ext_resource type="Resource" uid="uid://da1ib7ijs28d7" path="res://scenes/game/Staff/StaffHiring/TestStaffHirer/TestStaffHirer.tres" id="4_staff_hirer"]
+[ext_resource type="Resource" uid="uid://da1ib7ijs28d7" path="res://resources/StaffHirer/TestStaffHirer/TestStaffHirer.tres" id="4_staff_hirer"]
 [ext_resource type="PackedScene" uid="uid://dx3f78lst8mhc" path="res://scenes/windows/day_settlement_window.tscn" id="5_1jy8b"]
 [ext_resource type="PackedScene" uid="uid://b8gd48pro8xqa" path="res://scenes/game/magnifying_glass/glass_object/magnifying_glass.tscn" id="7_pw852"]
 [ext_resource type="PackedScene" uid="uid://dojach600ik6i" path="res://scenes/windows/staff_inspector_window.tscn" id="8_1mphx"]
+[ext_resource type="PackedScene" uid="uid://dqq2usu0lqeqa" path="res://scenes/game/BookObject/book.tscn" id="8_x4ihi"]
 [ext_resource type="PackedScene" uid="uid://ppwwsw0ftevn" path="res://scenes/game/FireDoor/fire_door.tscn" id="9_sgy7t"]
 [ext_resource type="PackedScene" uid="uid://ddofv78p81kvv" path="res://scenes/windows/fire_confirmation_window.tscn" id="10_6gcv2"]
 [ext_resource type="PackedScene" uid="uid://djd1otv7t1bd8" path="res://addons/maaacks_game_template/base/nodes/windows/popup_parent.tscn" id="11_2rm15"]
@@ -229,6 +230,13 @@ offset_right = 21.0
 offset_bottom = -86.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Book" parent="." unique_id=1198305200 instance=ExtResource("8_x4ihi")]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 79.0
+offset_right = 400.0
+offset_bottom = 79.0
 
 [node name="DaySettlementWindow" parent="." unique_id=1446713565 instance=ExtResource("5_1jy8b")]
 visible = false

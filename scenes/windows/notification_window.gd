@@ -14,9 +14,11 @@ func display_notification(notification: Notification, index: int, total: int) ->
 	if notification != null and notification.is_off_request:
 		close_button.hide()
 		_add_off_button("Approve", true)
-		_add_off_button("Deny", false)
+		_add_off_button("Deny (-%2d Morale)" %Constants.OFF_REQUEST_DENIAL_MORALE_PENALTY, false)
 	else:
 		close_button.show()
+	if notification.is_rent_payment:
+		close_button_text = "Pay Rent"
 
 func _add_off_button(label: String, granted: bool) -> void:
 	var button := Button.new()

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HelpPage" format=3 uid="uid://ysyhdq0iyoww"]
+
+[ext_resource type="Script" uid="uid://d2u6arw4qljg1" path="res://scripts/help_page.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cp7jlivqklkue" path="res://resources/help/tutorial.png" id="1_lvug7"]
+
+[resource]
+script = ExtResource("1")
+title = "Help"
+text = "Goal:
+You need to plan each hour enough staff to meet the expected demand for the hour.
+the expected demand is given as a block above the scheduling window.
+you have to have at least the amount of staff for this hour to earn money- if you only partly cover
+it, your staff will be overwhemled, you make no money for this hour. "
+image = ExtResource("1_lvug7")

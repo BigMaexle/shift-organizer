@@ -19,6 +19,7 @@ var bounding_max_x: int
 @onready var panel: PanelContainer = $Calender/Panel
 @onready var employeepicture: TextureRect = $EmployeePictureMargin/Employeepicture
 @onready var name_label: Label = $NameLabel
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -42,6 +43,7 @@ func set_assignment(new_assignment: ShiftAssignment, p_shift_size: int) -> void:
 	time_slot.size.x = shift_size
 	time_slot.visible=true
 	name_label.text = new_assignment.staff.name
+	animation_player.play("assign")
 
 func clear_assignment() -> void:
 	if employee:

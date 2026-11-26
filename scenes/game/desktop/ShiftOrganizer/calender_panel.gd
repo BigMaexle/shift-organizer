@@ -22,7 +22,7 @@ var day_state: DayState
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	for i in range(3):
+	for i in range(6):
 		var new_shift: ShiftPanel = shiftPanelScene.instantiate()
 		shift_layer.add_child(new_shift)
 		new_shift.shift_moved.connect(_on_shift_panel_moved.bind(new_shift))
@@ -67,6 +67,10 @@ func _render_day_state() -> void:
 
 func try_assign_staff_at(staff:Staff,drop_position:Vector2):
 	if staff == null or not GameState.get_staff_list().has(staff):
+		return false
+	if drop_position.y > 260:
+		return false
+	if drop_position.y < 160:
 		return false
 	if GameState.get_current_day_state().unavailable_staff_for_day.has(staff.ID):
 		return false

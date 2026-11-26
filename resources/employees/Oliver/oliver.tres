@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Staff" format=3 uid="uid://dfw7ipq2nl6q7"]
+
+[ext_resource type="Script" uid="uid://dlmuwa6foudtv" path="res://scripts/staff.gd" id="1_co34f"]
+[ext_resource type="Texture2D" uid="uid://dc0digrh7wsvf" path="res://scenes/game/Staff/StaffPotraits/oliver.png" id="1_k5e02"]
+[ext_resource type="Script" uid="uid://dsq61a2cmwg7b" path="res://scripts/staff_trait.gd" id="2_k5e02"]
+
+[sub_resource type="Resource" id="Resource_2ot01"]
+script = ExtResource("2_k5e02")
+category = 1
+type = 6
+metadata/_custom_type_script = "uid://dsq61a2cmwg7b"
+
+[sub_resource type="Resource" id="Resource_co34f"]
+script = ExtResource("2_k5e02")
+metadata/_custom_type_script = "uid://dsq61a2cmwg7b"
+
+[resource]
+script = ExtResource("1_co34f")
+ID = "OLI"
+name = "Oliver"
+preferred_shift_hours = 4
+traits = Array[ExtResource("2_k5e02")]([SubResource("Resource_2ot01"), SubResource("Resource_co34f")])
+profile_picture = ExtResource("1_k5e02")
+metadata/_custom_type_script = "uid://dlmuwa6foudtv"

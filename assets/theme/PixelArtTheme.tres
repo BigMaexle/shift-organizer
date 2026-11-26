@@ -395,6 +395,7 @@ TabContainer/colors/font_selected_color = Color(1, 0.46666667, 0.46666667, 1)
 TabContainer/colors/font_unselected_color = Color(1, 0.46666667, 0.46666667, 1)
 TabContainer/constants/side_margin = 8
 TabContainer/constants/tab_separation = 1
+TabContainer/font_sizes/font_size = 16
 TabContainer/fonts/font = ExtResource("1_svfuv")
 TabContainer/styles/panel = SubResource("StyleBoxEmpty_g8l4s")
 TabContainer/styles/tab_disabled = ExtResource("24_ec0o2")

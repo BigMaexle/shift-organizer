@@ -2,11 +2,24 @@
 
 [ext_resource type="PackedScene" uid="uid://sikc02ddepyt" path="res://addons/maaacks_game_template/base/nodes/opening/opening.tscn" id="1_ke3tw"]
 [ext_resource type="Texture2D" uid="uid://dmeuc3jajuhao" path="res://assets/godot_engine_logo/logo_vertical_color_dark.png" id="2_yhkvs"]
+[ext_resource type="Texture2D" uid="uid://djxr7v03sndl5" path="res://assets/background/human_made.png" id="3_u6ao7"]
+[ext_resource type="Texture2D" uid="uid://fkbjqbwqq2ga" path="res://assets/background/Introbackground.png" id="3_yhkvs"]
 
 [node name="Opening" unique_id=1930105641 instance=ExtResource("1_ke3tw")]
-images = Array[Texture2D]([ExtResource("2_yhkvs")])
+images = Array[Texture2D]([ExtResource("2_yhkvs"), ExtResource("3_u6ao7")])
+fade_in_time = 0.8
+fade_out_time = 0.8
 
-[node name="ImagesContainer" parent="." index="2" unique_id=1471559661]
+[node name="Background" type="TextureRect" parent="." index="0" unique_id=1456833357]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_yhkvs")
+
+[node name="ImagesContainer" parent="." index="3" unique_id=1471559661]
 theme_override_constants/margin_left = 64
 theme_override_constants/margin_top = 64
 theme_override_constants/margin_right = 64

@@ -12,6 +12,7 @@ const FILE_PATH = "res://scripts/game_state.gd"
 @export var total_time : int
 @export var current_day_state: DayState
 @export var staff_unavailability: StaffUnavailableTimeTable
+@export var tutorial_state: TutorialState
 
 static func get_level_state(level_state_key : String) -> LevelState:
 	level_state_key = ResourceUID.ensure_path(level_state_key)
@@ -71,6 +72,12 @@ static func continue_game() -> void:
 	var game_state := get_or_create_state()
 	game_state.current_level_path = game_state.checkpoint_level_path
 	GlobalState.save()
+	
+static func start_tutorial() -> void:
+	var state := get_or_create_state()
+	state.tutorial_state = TutorialState.new()
+	state.tutorial_state.start("first_week")
+	GlobalState.save()
 
 static func reset() -> void:
 	var game_state := get_or_create_state()
@@ -86,6 +93,7 @@ static func reset() -> void:
 	game_state.current_day = 1
 	game_state.employees = []
 	game_state.staff_unavailability = StaffUnavailableTimeTable.new()
+	start_tutorial()
 	start_new_day()
 
 	

@@ -17,4 +17,4 @@ const PAY_INCREASE_HOURLY_WAGE: int = 2
 const PAY_INCREASE_BASE_SALARY: int = 5
 const PAY_INCREASE_APPROVAL_MORALE: int = 10
 const PAY_INCREASE_DENIAL_MORALE: int = 30
-const HOUR_SPEED: float = 0.05
+const HOUR_SPEED: float = 0.25

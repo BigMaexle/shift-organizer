@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://buy2eukmfjeyd" path="res://scenes/menus/main_menu/main_menu.gd" id="2_x31ro"]
 [ext_resource type="PackedScene" uid="uid://bl36r5cliyt76" path="res://scenes/windows/main_menu_options_window.tscn" id="3_0jpat"]
 [ext_resource type="PackedScene" uid="uid://de4h8y06yuqh6" path="res://scenes/windows/main_menu_credits_window.tscn" id="4_m0ubd"]
-[ext_resource type="AudioStream" uid="uid://c8rc5w262kufv" path="res://SFX/2.longue.wav" id="5_7j6ce"]
+[ext_resource type="AudioStream" uid="uid://dljm5j856y8kn" path="res://SFX/2.longue.ogg" id="5_7j6ce"]
 [ext_resource type="PackedScene" uid="uid://cwt4p3bufkke5" path="res://addons/maaacks_game_template/base/nodes/windows/confirmation_popup_window_panel.tscn" id="5_627ab"]
 [ext_resource type="Texture2D" uid="uid://dqilg118yevax" path="res://assets/background/Desktop.png" id="5_x31ro"]
 [ext_resource type="Shader" uid="uid://d4dnjyc7m3ft7" path="res://resources/gameshader.gdshader" id="7_0jpat"]
@@ -36,6 +36,7 @@ texture = ExtResource("5_x31ro")
 
 [node name="TitleLabel" parent="MenuContainer/TitleMargin/TitleContainer" parent_id_path=PackedInt32Array(556427956) index="0" unique_id=359406872]
 theme_override_font_sizes/font_size = 16
+text = "WorkAround"
 
 [node name="SubTitleLabel" parent="MenuContainer/SubTitleMargin/SubTitleContainer" parent_id_path=PackedInt32Array(930520368) index="0" unique_id=1037003361]
 text = ""
@@ -51,6 +52,10 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 text = "Level Select"
+
+[node name="VersionLabel" parent="VersionMargin/VersionContainer" parent_id_path=PackedInt32Array(1603969262) index="0" unique_id=793266470]
+text = "Made for the GAME OFF
+Game Jam 2026"
 
 [node name="NewGameConfirmation" parent="." index="5" unique_id=487332143 instance=ExtResource("5_627ab")]
 unique_name_in_owner = true

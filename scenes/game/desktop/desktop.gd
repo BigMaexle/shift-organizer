@@ -17,6 +17,7 @@ const DAY_SETTLEMENT_WINDOW_SCENE: PackedScene = preload("res://scenes/windows/d
 @onready var morale_change_window: MoraleChangeWindow = %MoraleChangeWindow
 @onready var notification_window: NotificationWindow = %NotificationWindow
 @onready var hire_employee_button: Button = %HireEmployeeButton
+@onready var no_staff_confirmation: ConfirmationPopupWindowPanel = %NoStaffConfirmation
 
 var current_money: int
 
@@ -25,6 +26,7 @@ var current_money: int
 func _ready() -> void:
 	calendar_panel.set_day_state(GameState.get_current_day_state())
 	start_day_button.pressed.connect(_on_start_day_pressed)
+	no_staff_confirmation.confirmed.connect(_on_no_staff_confirmation_confirmed)
 	staff_card_holder.connect("staff_card_dropped",_on_staff_card_dropped)
 	GameState.get_or_create_state().cash_changed.connect(_update_money_label)
 	GameState.get_or_create_state().current_day_state_changed.connect(_update_UI)
@@ -71,7 +73,11 @@ func _advance_day_notification() -> void:
 func _on_off_request_decided(granted: bool) -> void:
 	var day_state := GameState.get_current_day_state()
 	if day_state.notification_index < day_state.notifications.size():
-		day_state.decide_off_request(day_state.notifications[day_state.notification_index], granted)
+		var notification := day_state.notifications[day_state.notification_index]
+		if notification.is_off_request:
+			day_state.decide_off_request(notification, granted)
+		elif notification.is_pay_increase_request:
+			day_state.decide_pay_increase_request(notification, granted)
 	
 func lock_UI():
 	pass
@@ -106,8 +112,7 @@ func _on_staff_card_dropped(staff: Staff,drop_position:Vector2):
 	
 	var success_on_glass = magnifying_glass.staff_card_on_glass(drop_position)
 	if success_on_glass:
-		staff_inspector_window.display_employee(staff)
-		staff_inspector_window.show()
+		_show_staff_inspector(staff)
 		staff_card_holder.card_on_valid_pos_dropped(true)
 		return
 		
@@ -128,6 +133,15 @@ func hire_staff(new_staff:Staff):
 	staff_card_holder.add_staff(new_staff)
 
 func _on_start_day_pressed() -> void:
+	var assignments := GameState.get_current_day_state().assignments
+	for assignment in assignments:
+		if assignment != null and assignment.staff != null:
+			GameState.start_working_day()
+			return
+
+	no_staff_confirmation.show()
+
+func _on_no_staff_confirmation_confirmed() -> void:
 	GameState.start_working_day()
 	
 func on_day_end():
@@ -209,8 +223,11 @@ func _on_morale_change_window_closed() -> void:
 	pass # Replace with function body.
 	
 func _display_card_info(card:StaffCard):
-	staff_inspector_window.display_employee(card.employee)
-	staff_inspector_window.show()
+	_show_staff_inspector(card.employee)
+
+func _show_staff_inspector(staff: Staff) -> void:
+	staff_inspector_window.display_employee(staff)
+	staff_inspector_window.open()
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action("DEBUG_CHEAT_ADD_MONEY"):

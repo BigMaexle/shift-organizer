@@ -15,6 +15,7 @@ enum Type {
 	HIGH_SICK_CHANCE,
 	NO_SICK_CHANCE,
 	NOT_ALONE,
+	FUN_PERSON
 }
 
 
@@ -45,6 +46,8 @@ func get_title() -> String:
 			return "Often Sick"
 		Type.NO_SICK_CHANCE:
 			return "Out of Steel"
+		Type.FUN_PERSON:
+			return "Everybodys Darling"
 	return "Unknown trait."
 
 func get_description() -> String:
@@ -63,10 +66,12 @@ func get_description() -> String:
 			return "Never calls in sick."
 		Type.NOT_ALONE:
 			return "Does not want to work alone"
+		Type.FUN_PERSON:
+			return "raises morale when working with other staff"
 	return "Unknown trait."
 
 func _get_target_staff_name() -> String:
 	for staff in GameState.get_staff_list():
 		if staff != null and staff.ID == target_staff_id:
 			return staff.name
-	return "unbekanntem Staff"
+	return "unbekannter Staff"

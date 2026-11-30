@@ -51,6 +51,10 @@ const MAX_DEPTH = 16
 
 @onready var root_node : Node = get_node(root_path)
 
+@export_group("Global Sounds")
+@export var shutter_sound: AudioStreamPlayer
+@export var busy_sounds: AudioStreamPlayer
+
 var button_hovered_player : AudioStreamPlayer
 var button_focused_player : AudioStreamPlayer
 var button_pressed_player : AudioStreamPlayer

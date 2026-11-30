@@ -41,7 +41,7 @@ func calculate_revenue_breakdown() -> Array[Dictionary]:
 
 	var grouped: Dictionary = {}
 	for hour_index in range(current_balance.demand.hours.size()):
-		var demand_level := ceili(current_balance.demand.hours[hour_index])
+		var demand_level: int = current_balance.demand.hours[hour_index]
 		if demand_level <= 0:
 			continue
 

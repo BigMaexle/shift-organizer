@@ -6,9 +6,10 @@
 [resource]
 script = ExtResource("1")
 title = "Help"
-text = "Goal:
+text = "
+
+
 You need to plan each hour enough staff to meet the expected demand for the hour.
 the expected demand is given as a block above the scheduling window.
-you have to have at least the amount of staff for this hour to earn money- if you only partly cover
-it, your staff will be overwhemled, you make no money for this hour. "
+you have to have at least the amount of staff for this hour to earn mone. if you only partly cover an expected demand, your staff will be overwhemled, you make in the end no money for this hour. "
 image = ExtResource("1_lvug7")

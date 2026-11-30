@@ -72,14 +72,13 @@ func close() -> void:
 	_set_focus_initial()
 	if is_instance_valid(_initial_focus_control) and _initial_focus_control.is_inside_tree():
 		_initial_focus_control.grab_focus()
-	await _revert_parent_coroutine()
 	super.close()
+	await _revert_parent_coroutine()
 
 func _add_parent_instance_coroutine() -> void:
 	var _canvas_layer_node = get_canvas_layer_node()
 	await draw
-	if size != _original_size:
-		await resized
+	await get_tree().process_frame
 	_original_size = size
 	_parent_instance = parent_scene.instantiate()
 	_parent_instance.name = "%s%s" % [name, _parent_instance.name] 
@@ -99,21 +98,25 @@ func _reparent_coroutine() -> void:
 	is_reparenting = false
 
 func _revert_parent_coroutine() -> void:
-	if not _parent_instance:
+	if not is_instance_valid(_parent_instance):
+		_parent_instance = null
 		return
 	is_reparenting = true
 	reparent.call_deferred(_original_parent)
 	await tree_entered
 	is_reparenting = false
-	_parent_instance.queue_free()
+	var parent_to_free := _parent_instance
+	_parent_instance = null
+	parent_to_free.queue_free()
 
 func _setup_parent_instance_coroutine():
 	if Engine.is_editor_hint():
 		return
 	if _scene_tree.current_scene and _scene_tree.current_scene == self:
 		return
-	if is_instance_valid(_parent_instance):
+	if is_instance_valid(_parent_instance) and not _parent_instance.is_queued_for_deletion():
 		return
+	_parent_instance = null
 	if not parent_scene is PackedScene:
 		return
 	await _add_parent_instance_coroutine()

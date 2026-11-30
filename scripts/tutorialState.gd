@@ -24,6 +24,8 @@ func start(scenario: String) -> void:
 	current_step_index = 0
 	applied_step_ids.clear()
 	completed_step_ids.clear()
+	sickness_intro_seen = false
+	scripted_sickness_triggered = false
 
 func complete_current_step(step_id: String) -> void:
 	if not is_active or is_completed:

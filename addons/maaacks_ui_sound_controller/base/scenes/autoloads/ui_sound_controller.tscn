@@ -2,7 +2,21 @@
 
 [ext_resource type="Script" uid="uid://b5oej1q4h7jvh" path="res://addons/maaacks_ui_sound_controller/base/scripts/ui_sound_controller.gd" id="1_7ohe0"]
 [ext_resource type="AudioStream" uid="uid://dir8hd4ebftqg" path="res://SFX/UI/click2.wav" id="2_wyf2w"]
+[ext_resource type="AudioStream" uid="uid://ca5yy6mxxywh" path="res://SFX/Camera_01.wav" id="3_0xrvr"]
+[ext_resource type="AudioStream" uid="uid://1wms4yirpwnk" path="res://SFX/freesound_community-bustling-cafe-ambience-27898.mp3" id="4_sc64n"]
 
-[node name="UISoundController" type="Node" unique_id=1329311315]
+[node name="UISoundController" type="Node" unique_id=1329311315 node_paths=PackedStringArray("shutter_sound", "busy_sounds")]
 script = ExtResource("1_7ohe0")
 button_pressed = ExtResource("2_wyf2w")
+shutter_sound = NodePath("shutter")
+busy_sounds = NodePath("Busy")
+
+[node name="shutter" type="AudioStreamPlayer" parent="." unique_id=241545918]
+stream = ExtResource("3_0xrvr")
+bus = &"SFX"
+
+[node name="Busy" type="AudioStreamPlayer" parent="." unique_id=111641878]
+stream = ExtResource("4_sc64n")
+volume_db = -19.008
+pitch_scale = 0.97
+bus = &"SFX"

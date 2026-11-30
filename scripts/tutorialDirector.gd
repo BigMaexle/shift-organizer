@@ -34,11 +34,16 @@ const FIRST_WEEK_STEPS: Array[Dictionary] = [
 		"day": 2,
 		"type": "notification",
 		"content": """
+		Morale: 
+			
+		Be sure to keep the morale of your staff above 0,
+		or they will quit the next day!
+		
 		Traits:
 			
 		Your employees are unique individuals with 
 		their own traits. 
-		Right-click on a StaffCard 
+		Right-click on a staff card 
 		or drag it to the magnifying glass to view it.
 		Be sure to take their wishes into account, 
 		or their morale will drop.
@@ -52,13 +57,44 @@ const FIRST_WEEK_STEPS: Array[Dictionary] = [
 	Rent:
 		
 	At the end of the week, you have to have your rent ready.
-	In the first week, that is 100$. Be sure you make enough money to make that""",
+	In the first week, that is 100$. Be sure you have enough money to pay your
+	rent. Otherwise the 
+	GAME will be OVER""",
 	},
 	{
-		"id": "day_5_sickness",
+		"id": "explain_sickness",
+		"type": "notification",
+		"day": 4,
+		"content": """
+		Sickness/Days Off: 
+			
+		Staff can call in sick and will be 
+		unavailable for the day. 
+		You have no choice than to accept
+		this and plan accordinly. 
+		Also they have a live outside of work (don't worry, you dont't) 
+		and therefore will ask for a day off from time to time. 
+		You can ask or deny that request, 
+		You also still have to pay the
+		base salary for that staff.""",
+	},
+	{
+		"id": "day_4_sickness",
 		"type": "event",
 		"event": "staff_sick",
+		"day": 4,
+	},
+	{
+		"id": "Quitting",
+		"type": "notification",
 		"day": 5,
+		"content": """
+		Morale/Quitting: 
+			
+		As you noticed, every staff has a morale value. 
+		Your decisions can affect the moral positive or negativly.
+		keep your staff happy, if the morale drops below 0 your
+		staff member will quit the next morning!""",
 	},
 ]
 
@@ -106,7 +142,7 @@ func on_staff_hired(staff: Staff) -> void:
 
 func on_day_prepared(day: int, day_state: DayState) -> bool:
 	var step := get_current_step()
-	if step.get("id", "") != "day_5_sickness":
+	if step.get("id", "") != "day_4_sickness":
 		return false
 	if day != int(step.get("day", -1)):
 		return false
@@ -114,6 +150,32 @@ func on_day_prepared(day: int, day_state: DayState) -> bool:
 	# Liefert true, wenn der Director den Tag durch ein Tutorial-Ereignis
 	# gesteuert hat. Der Aufrufer erzeugt die Krankmeldung.
 	return true
+
+
+func is_sickness_system_active(day: int) -> bool:
+	# Die ersten drei Tage sind die GracePeriod. Tag 4 führt Krankheit ein;
+	# ab dann gelten die normalen Krankheitswürfe.
+	return day >= 4
+
+
+func get_scripted_sick_staff(day: int) -> Staff:
+	if day != 4:
+		return null
+
+	var step := get_current_step()
+	if step.get("id", "") not in ["explain_sickness", "day_4_sickness"]:
+		return null
+
+	var state := _get_state()
+	if state.scripted_sickness_triggered:
+		return null
+
+	for staff in GameState.get_staff_list():
+		if staff != null and not staff.ID.is_empty():
+			state.scripted_sickness_triggered = true
+			GlobalState.save()
+			return staff
+	return null
 
 
 func complete_current_step() -> void:

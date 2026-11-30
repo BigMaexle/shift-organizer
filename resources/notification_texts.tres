@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="NotificationTexts" format=3 uid="uid://be2whaqpknkls"]
+
+[ext_resource type="Script" uid="uid://cc1fvpvxclm0" path="res://scripts/notification_texts.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+off_request_strings = Array[String](["Hey Boss! I need to have tomorrow free, my dog has birthday", "I really really really want to play GTAVI. can I? tomorrow? please?", "Can i get tomorrow off please?", "So, here's the thing: I just dont want to work, no special reason, just don't feel like it tomorrow, ok?", "So i am invited to a wedding tomorrow, sorry, totally forgot to tell you, upsie. No biggie, I can have free, right? ", "So my quidditchteam has regionals tomorrow, can i have free please?", "I need to help a friend move. I am sorry. So no work tomorrow?"])
+sickness_strings = Array[String](["Sorry boss, I can't make it in today. *cough*", "Everybody here is sick! My kids, my dog, my cat, my fridge. Cannot come, no chance, sorry", "I am just sooooo tired, i cannot make it today!", "Hey Boss, just came from the doc! I have a mandatory TV and Videogame prescription for today. My hands are tied. Cannot come today!"])

@@ -153,8 +153,8 @@ DEMAND_BLOCK_SCENE = ExtResource("2_ixrpy")
 
 [node name="BlockSprite" type="Sprite2D" parent="." unique_id=1287714479]
 texture = ExtResource("3_y5l7h")
-hframes = 5
-frame = 1
+hframes = 6
+frame = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=27641274]
 libraries/ = SubResource("AnimationLibrary_hgmg2")

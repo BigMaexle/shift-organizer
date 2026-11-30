@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="HelpContent" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="HelpContent" format=3 uid="uid://b7ws65ji614ku"]
 
-[ext_resource type="Script" path="res://scripts/help_content.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/help_page.gd" id="2"]
-[ext_resource type="Resource" path="res://resources/help/tutorial_page.tres" id="3"]
+[ext_resource type="Script" uid="uid://dmtii27dpr18a" path="res://scripts/help_content.gd" id="1"]
+[ext_resource type="Script" uid="uid://d2u6arw4qljg1" path="res://scripts/help_page.gd" id="2"]
+[ext_resource type="Resource" uid="uid://ysyhdq0iyoww" path="res://resources/help/tutorial_page.tres" id="3"]
+[ext_resource type="Resource" uid="uid://ddawlh6mde5r4" path="res://resources/help/TutorialPage2.tres" id="3_414nu"]
 
 [resource]
 script = ExtResource("1")
-pages = Array[ExtResource("2")]([ExtResource("3")])
+pages = Array[ExtResource("2")]([ExtResource("3"), ExtResource("3_414nu")])

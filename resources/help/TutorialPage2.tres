@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HelpPage" format=3 uid="uid://ddawlh6mde5r4"]
+
+[ext_resource type="Script" uid="uid://d2u6arw4qljg1" path="res://scripts/help_page.gd" id="1_8eswc"]
+[ext_resource type="Texture2D" uid="uid://brvm1yad1eq1h" path="res://assets/Book/tutorial2.png" id="1_du5sm"]
+
+[resource]
+script = ExtResource("1_8eswc")
+title = "How To Plan Staff"
+text = "
+
+Drag and drop a staff card from your hand into the roster slots to schedule an employee for the day.
+
+Adjust the scheduled times by dragging the red bar along the day. You cannot adjust the shift length."
+image = ExtResource("1_du5sm")
+metadata/_custom_type_script = "uid://d2u6arw4qljg1"

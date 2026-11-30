@@ -13,8 +13,12 @@ func display_notification(notification: Notification, index: int, total: int) ->
 	_clear_off_buttons()
 	if notification != null and notification.is_off_request:
 		close_button.hide()
-		_add_off_button("Approve", true)
+		_add_off_button("Approve (+%d Morale)" %Constants.OFF_REQUEST_APPROVE_MORALE_BONUS , true)
 		_add_off_button("Deny (-%2d Morale)" %Constants.OFF_REQUEST_DENIAL_MORALE_PENALTY, false)
+	elif notification != null and notification.is_pay_increase_request:
+		close_button.hide()
+		_add_off_button("Approve (+$%d hourly, +$%d base, +%d morale)" % [Constants.PAY_INCREASE_HOURLY_WAGE, Constants.PAY_INCREASE_BASE_SALARY, Constants.PAY_INCREASE_APPROVAL_MORALE], true)
+		_add_off_button("Deny (-%d morale)" % Constants.PAY_INCREASE_DENIAL_MORALE, false)
 	else:
 		close_button.show()
 	if notification.is_rent_payment:

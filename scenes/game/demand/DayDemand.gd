@@ -1,7 +1,7 @@
 class_name DayDemand
 extends Resource
 
-@export var hours: Array[float] = [0,0,0,0,0,0,0,0,0,0,0,0]
+@export var hours: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

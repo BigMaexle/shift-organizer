@@ -228,7 +228,10 @@ static func get_staff_list() -> Array:
 	
 static func add_staff(emp: Staff) -> void:
 	var game_state := get_or_create_state()
+	if emp != null and emp.hiring_date <= 0:
+		emp.hiring_date = game_state.current_day
 	game_state.employees.append(emp)
+	UISoundController.shutter_sound.play()
 	GlobalState.save()
 	
 static func fire_staff(emp:Staff) -> void:
@@ -292,3 +295,11 @@ static func get_current_day_demand() -> DayDemand:
 	return demand
 	
 #endregion
+
+#region rent:
+static func get_current_rent_amount():
+	var amount: int
+	amount = Constants.RENT_COST[\
+	 ceili((get_or_create_state().current_day-1) / 7.0) -1
+	]
+	return amount

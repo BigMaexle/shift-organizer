@@ -28,6 +28,8 @@ func calculate_impacts(
 					_add_hates_staff_impacts(impacts, assignment, assignments, traitt)
 				StaffTrait.Type.NOT_ALONE:
 					_add_not_alone_impacts(impacts, assignment, assignments, traitt)
+				StaffTrait.Type.FUN_PERSON:
+					_add_fun_person_impacts(impacts,assignment,assignments,traitt)
 
 	return impacts
 
@@ -60,7 +62,25 @@ func _add_not_alone_impacts(
 			))
 		
 	
-
+	
+func _add_fun_person_impacts(	
+	impacts: Array[MoraleImpact],
+	assignment: ShiftAssignment,
+	assignments: Array[ShiftAssignment],
+	_trait: StaffTrait) -> void:
+	for hour in range(assignment.start_hour, assignment.get_end_hour()):
+		for coworker_assignment in assignments:
+			if coworker_assignment == null or coworker_assignment.staff == null:
+				continue
+			if coworker_assignment.staff == assignment.staff:
+				continue
+			if coworker_assignment.start_hour <= hour and hour < coworker_assignment.get_end_hour():
+				impacts.append(_make_impact(
+					coworker_assignment.staff,
+					1,
+					"Worked with %s" % assignment.staff.name
+				))
+	
 
 func _add_long_sleeper_impacts(
 	impacts: Array[MoraleImpact],

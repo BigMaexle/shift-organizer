@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://djd1otv7t1bd8" path="res://addons/maaacks_game_template/base/nodes/windows/popup_parent.tscn" id="11_2rm15"]
 [ext_resource type="PackedScene" uid="uid://fkbufagwg2or" path="res://scenes/windows/morale_change_window.tscn" id="12_a1mik"]
 [ext_resource type="PackedScene" uid="uid://bfw4siyjj16kf" path="res://scenes/windows/notification_window.tscn" id="13_notification"]
+[ext_resource type="PackedScene" uid="uid://cwt4p3bufkke5" path="res://addons/maaacks_game_template/base/nodes/windows/confirmation_popup_window_panel.tscn" id="14_no_staff_confirmation"]
+[ext_resource type="Shader" uid="uid://d4dnjyc7m3ft7" path="res://resources/gameshader.gdshader" id="16_f2exc"]
+[ext_resource type="Script" path="res://scenes/game/desktop/crt_shader.gd" id="17_crt"]
 
 [sub_resource type="Animation" id="Animation_2rm15"]
 length = 0.001
@@ -102,6 +105,17 @@ _data = {
 &"money_wiggle": SubResource("Animation_oqxrj"),
 &"new_money": SubResource("Animation_a1mik")
 }
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tg3de"]
+shader = ExtResource("16_f2exc")
+shader_parameter/scanline_color = Color(0, 0, 0, 1)
+shader_parameter/flicker_color = Color(0, 0, 0, 1)
+shader_parameter/scanlines_count = 10.0
+shader_parameter/scanlines_intensity = 0.1
+shader_parameter/flicker_speed = 30.0
+shader_parameter/flicker_intensity = 0.0
+shader_parameter/color_offset = 0.2
+shader_parameter/blur = 0.1
 
 [node name="Desktop" type="Control" unique_id=485172167]
 layout_mode = 3
@@ -290,8 +304,27 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
+[node name="NoStaffConfirmation" parent="." unique_id=807671869 instance=ExtResource("14_no_staff_confirmation")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+confirm_button_text = "Start day"
+title = "No Staff?"
+text = "No staff is assigned for the day? Are you sure you want to start the day?"
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=599207371]
 libraries/ = SubResource("AnimationLibrary_oqxrj")
+
+[node name="Shader" type="ColorRect" parent="." unique_id=874655900]
+script = ExtResource("17_crt")
+material = SubResource("ShaderMaterial_tg3de")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/HireEmployeeButton" to="." method="_on_hire_employee_button_pressed"]
 [connection signal="continue_pressed" from="DaySettlementWindow" to="." method="_on_settlement_continue_pressed"]

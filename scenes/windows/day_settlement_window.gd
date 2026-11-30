@@ -3,6 +3,7 @@ class_name DaySettlementWindow
 extends PopupWindowPanel
 
 signal continue_pressed
+@onready var cash = $Cash
 
 @onready var right_description: RichTextLabel = %RightDescription
 
@@ -67,6 +68,7 @@ func set_settlement(day_balance:DayBalance) -> void:
 
 	text = report
 	right_description.text = amounts
+	cash.play()
 
 
 func _format_money(amount: int) -> String:

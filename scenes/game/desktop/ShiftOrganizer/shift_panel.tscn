@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://0sjo6pj87pjr" path="res://scenes/game/desktop/ShiftOrganizer/shift_panel.gd" id="1_oud1d"]
 [ext_resource type="Texture2D" uid="uid://cemes0o3mu3i1" path="res://scenes/game/Staff/StaffPotraits/empty_picture.png" id="2_oud1d"]
 [ext_resource type="StyleBox" uid="uid://3djl3vkmbrol" path="res://assets/theme/art/red_button.tres" id="3_i5evq"]
+[ext_resource type="AudioStream" uid="uid://33yhpi8rhth7" path="res://SFX/UI/SlotDrop.ogg" id="4_rpfyk"]
+[ext_resource type="AudioStream" uid="uid://cys5hc3a3gpp6" path="res://SFX/UI/ShiftSlot.ogg" id="5_i5evq"]
+[ext_resource type="AudioStream" uid="uid://bafboh3x1bvov" path="res://SFX/UI/release.ogg" id="6_xh55w"]
 
 [sub_resource type="Animation" id="Animation_oud1d"]
 length = 0.001
@@ -103,6 +106,20 @@ text = "Sarah"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2056211002]
 libraries/ = SubResource("AnimationLibrary_i5evq")
+
+[node name="Drop" type="AudioStreamPlayer" parent="." unique_id=1725390756]
+stream = ExtResource("4_rpfyk")
+volume_db = -6.09
+bus = &"SFX"
+
+[node name="Slot" type="AudioStreamPlayer" parent="." unique_id=313322494]
+stream = ExtResource("5_i5evq")
+volume_db = -15.712
+bus = &"SFX"
+
+[node name="Release" type="AudioStreamPlayer" parent="." unique_id=1762269625]
+stream = ExtResource("6_xh55w")
+volume_db = -15.46
 
 [connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]

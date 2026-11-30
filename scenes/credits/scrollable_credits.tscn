@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://mv42gmm01gum"]
 
-[ext_resource type="Script" path="res://scenes/credits/scrollable_credits.gd" id="1_jnbjt"]
-[ext_resource type="PackedScene" path="res://scenes/credits/credits_label.tscn" id="2_35kdw"]
+[ext_resource type="Script" uid="uid://chmxy4e18k6c1" path="res://scenes/credits/scrollable_credits.gd" id="1_jnbjt"]
+[ext_resource type="PackedScene" uid="uid://ypfkapnn23k5" path="res://scenes/credits/credits_label.tscn" id="2_35kdw"]
 
 [node name="ScrollableCredits" type="Control" unique_id=1649718614]
 layout_mode = 3
@@ -15,5 +15,37 @@ script = ExtResource("1_jnbjt")
 [node name="CreditsLabel" parent="." unique_id=967293869 instance=ExtResource("2_35kdw")]
 unique_name_in_owner = true
 layout_mode = 1
+text = "\"Working Title \" By BMStudio
+
+Programming, Assets, Design by
+BigMaexle
+
+Music: 
+\"Lounge\"
+\"Shift\" 
+by
+[url=https://opengameart.org/users/aswrek]Aswrek[/url]
+uploaded to OpenGameArt.org
+
+[url=https://pixabay.com/users/freesound_community-46691455/]Bustling Cafe Ambience[/url]
+by 
+[url=https://pixabay.com/users/freesound_community-46691455/]Aswrek[/url]
+
+UI Sounds by
+Kenney.nl
+
+
+[font_size=16]Godot Game Template[/font_size]
+[img=40]res:///assets/plugin_logo/logo.png[/img]  
+Author: [url=https://github.com/Maaack/Godot-Game-Template/graphs/contributors]Marek Belski and contributors[/url]  
+Source: [url=https://github.com/Maaack/Godot-Game-Template]github: Godot-Game-Template[/url]  
+License: [url=LICENSE.txt]MIT License[/url]  
+
+[img=80]res:///assets/godot_engine_logo/logo_vertical_color_dark.png[/img]  
+Author: [url=https://godotengine.org/contact]Juan Linietsky, Ariel Manzur, and contributors[/url]  
+Source: [url=https://godotengine.org/]godotengine.org[/url]  
+License: [url=https://github.com/godotengine/godot/blob/master/LICENSE.txt]MIT License[/url] 
+
+"
 fit_content = false
 scroll_active = true

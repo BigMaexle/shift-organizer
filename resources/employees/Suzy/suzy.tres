@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Staff" format=3 uid="uid://dy66it7qoxesa"]
+
+[ext_resource type="Script" uid="uid://dlmuwa6foudtv" path="res://scripts/staff.gd" id="1_1b5ys"]
+[ext_resource type="Texture2D" uid="uid://cb311qvg17nm3" path="res://resources/employees/Suzy/suzy.png" id="1_gcytq"]
+[ext_resource type="Script" uid="uid://dsq61a2cmwg7b" path="res://scripts/staff_trait.gd" id="2_gcytq"]
+
+[sub_resource type="Resource" id="Resource_kb3mq"]
+script = ExtResource("2_gcytq")
+category = 1
+type = 7
+metadata/_custom_type_script = "uid://dsq61a2cmwg7b"
+
+[sub_resource type="Resource" id="Resource_vw67w"]
+script = ExtResource("2_gcytq")
+type = 1
+metadata/_custom_type_script = "uid://dsq61a2cmwg7b"
+
+[resource]
+script = ExtResource("1_1b5ys")
+ID = "SUZY"
+name = "Suzy"
+preferred_shift_hours = 5
+hourly_salary = 1
+traits = Array[ExtResource("2_gcytq")]([SubResource("Resource_kb3mq"), SubResource("Resource_vw67w")])
+profile_picture = ExtResource("1_gcytq")
+metadata/_custom_type_script = "uid://dlmuwa6foudtv"

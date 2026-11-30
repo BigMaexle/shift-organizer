@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://dwb4hdqh7nhbt" path="res://resources/employees/joe_average/Joe.png" id="4_eybst"]
 
 [node name="StaffInspectorWindow" unique_id=343706911 instance=ExtResource("1_6cme7")]
-process_mode = 3
 custom_minimum_size = Vector2(300, 150)
 offset_left = -212.0
 offset_top = -95.0
@@ -14,7 +13,6 @@ offset_right = 212.0
 offset_bottom = 95.0
 script = ExtResource("2_rb6xv")
 staff = ExtResource("3_47bva")
-pauses_game = true
 update_content = true
 title = "Joey"
 text = "Test Staff, cool
@@ -51,16 +49,18 @@ custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 bbcode_enabled = true
-text = "
-Name: %s
-Preferred shift length: %d hours
+text = "Name: Joey
 
-Base salary: $%d / day
-Hourly salary: $%d / hour
+Preferred shift length: 5 hours
+
+Base salary: $20 / day
+Hourly salary: $5 / hour
 
 Morale
-%d / 100
- Traits:
-%s"
+100 / 100
+
+
+
+"
 fit_content = true
 vertical_alignment = 1

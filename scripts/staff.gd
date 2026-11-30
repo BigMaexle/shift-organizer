@@ -2,6 +2,8 @@ class_name Staff
 extends Resource
 
 @export var ID: String = ""
+@export var hiring_date: int = 0
+@export var last_pay_increase_request_day: int = -1000000
 @export var name: String = ""
 @export_range(0, 100) var skill: int = 0
 @export_range(0, 8, 1) var preferred_shift_hours: int = 2

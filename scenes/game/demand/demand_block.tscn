@@ -4,5 +4,5 @@
 
 [node name="DemandBlock" type="Sprite2D" unique_id=625194435]
 texture = ExtResource("1_kgovw")
-hframes = 5
+hframes = 6
 frame = 1

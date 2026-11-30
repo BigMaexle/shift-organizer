@@ -21,6 +21,11 @@ var bounding_max_x: int
 @onready var name_label: Label = $NameLabel
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
+@onready var drop = $Drop
+@onready var slot = $Slot
+@onready var release = $Release
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
@@ -36,6 +41,8 @@ func _ready() -> void:
 	pass # Replace with function body.
 	
 func set_assignment(new_assignment: ShiftAssignment, p_shift_size: int) -> void:
+	if assignment == new_assignment:
+		return
 	assignment = new_assignment
 	employee = new_assignment.staff
 	employeepicture.texture = employee.profile_picture
@@ -44,6 +51,7 @@ func set_assignment(new_assignment: ShiftAssignment, p_shift_size: int) -> void:
 	time_slot.visible=true
 	name_label.text = new_assignment.staff.name
 	animation_player.play("assign")
+	drop.play()
 
 func clear_assignment() -> void:
 	if employee:
@@ -97,6 +105,7 @@ func _on_panel_gui_input(event: InputEvent) -> void:
 		slot_dragged = false
 		
 		shift_moved.emit(time_slot.position.x)
+		slot.play()
 		
 		time_slot.modulate = Color.WHITE
 	pass # Replace with function body.
@@ -111,6 +120,7 @@ func free_employee_from_slot():
 	employee = null
 	assignment = null
 	name_label.text = ""
+	release.play()
 
 func _on_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("right_click") and employee:

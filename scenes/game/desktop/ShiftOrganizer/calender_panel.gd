@@ -22,7 +22,7 @@ var day_state: DayState
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	for i in range(6):
+	for i in range(8):
 		var new_shift: ShiftPanel = shiftPanelScene.instantiate()
 		shift_layer.add_child(new_shift)
 		new_shift.shift_moved.connect(_on_shift_panel_moved.bind(new_shift))

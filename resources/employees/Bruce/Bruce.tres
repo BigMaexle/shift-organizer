@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Staff" format=3 uid="uid://c420pyho1u0bj"]
+
+[ext_resource type="Texture2D" uid="uid://cmofidkdkfsbf" path="res://resources/employees/Bruce/bruce.png" id="1_8rrb6"]
+[ext_resource type="Script" uid="uid://dlmuwa6foudtv" path="res://scripts/staff.gd" id="1_wmw8x"]
+[ext_resource type="Script" uid="uid://dsq61a2cmwg7b" path="res://scripts/staff_trait.gd" id="2_8rrb6"]
+
+[sub_resource type="Resource" id="Resource_x520s"]
+script = ExtResource("2_8rrb6")
+category = 1
+type = 1
+metadata/_custom_type_script = "uid://dsq61a2cmwg7b"
+
+[resource]
+script = ExtResource("1_wmw8x")
+ID = "BRUCE"
+name = "Bruce"
+preferred_shift_hours = 6
+traits = Array[ExtResource("2_8rrb6")]([SubResource("Resource_x520s")])
+profile_picture = ExtResource("1_8rrb6")
+metadata/_custom_type_script = "uid://dlmuwa6foudtv"

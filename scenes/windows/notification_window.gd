@@ -5,11 +5,20 @@ extends PopupWindowPanel
 signal off_request_decided(granted: bool)
 
 var _off_buttons: Array[Button] = []
+@onready var staff_portrait: TextureRect = %StaffPortrait
 
 func display_notification(notification: Notification, index: int, total: int) -> void:
 	title = "Notification %d of %d" % [index + 1, total]
 	close_button_text = "Continue"
 	text = "" if notification == null else notification.content.replace("[", "[lb]")
+	staff_portrait.texture = null
+	staff_portrait.hide()
+	if notification != null and (notification.is_sick or notification.is_off_request):
+		for staff in GameState.get_staff_list():
+			if staff != null and staff.ID == notification.staff_id:
+				staff_portrait.texture = staff.profile_picture
+				staff_portrait.visible = staff.profile_picture != null
+				break
 	_clear_off_buttons()
 	if notification != null and notification.is_off_request:
 		close_button.hide()
@@ -21,7 +30,7 @@ func display_notification(notification: Notification, index: int, total: int) ->
 		_add_off_button("Deny (-%d morale)" % Constants.PAY_INCREASE_DENIAL_MORALE, false)
 	else:
 		close_button.show()
-	if notification.is_rent_payment:
+	if notification != null and notification.is_rent_payment:
 		close_button_text = "Pay Rent"
 
 func _add_off_button(label: String, granted: bool) -> void:

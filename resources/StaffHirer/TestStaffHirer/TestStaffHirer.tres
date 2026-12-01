@@ -7,8 +7,10 @@
 [ext_resource type="Resource" uid="uid://dfw7ipq2nl6q7" path="res://resources/employees/Oliver/oliver.tres" id="5_4c677"]
 [ext_resource type="Resource" uid="uid://caesnww6ivhlu" path="res://resources/employees/JimLoner/JimLoner.tres" id="6_yasss"]
 [ext_resource type="Resource" uid="uid://dy66it7qoxesa" path="res://resources/employees/Suzy/suzy.tres" id="7_kr7sv"]
+[ext_resource type="Resource" uid="uid://c420pyho1u0bj" path="res://resources/employees/Bruce/Bruce.tres" id="8_08vhf"]
+[ext_resource type="Resource" uid="uid://bkvqke5wfbtbx" path="res://resources/employees/Anna/Anna.tres" id="9_4c677"]
 
 [resource]
 script = ExtResource("1_d70vk")
-staff_pool = Array[ExtResource("2_kr7sv")]([ExtResource("3_35x2o"), ExtResource("4_08vhf"), ExtResource("5_4c677"), ExtResource("6_yasss"), ExtResource("7_kr7sv")])
+staff_pool = Array[ExtResource("2_kr7sv")]([ExtResource("3_35x2o"), ExtResource("4_08vhf"), ExtResource("5_4c677"), ExtResource("6_yasss"), ExtResource("7_kr7sv"), ExtResource("8_08vhf"), ExtResource("9_4c677")])
 metadata/_custom_type_script = "uid://s6jkg6ot0jsf"

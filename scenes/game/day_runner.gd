@@ -16,4 +16,8 @@ func stop_day_timer():
 
 func _on_hour_timer_timeout() -> void:
 	GameState.advance_hour()
+	if Input.is_action_pressed("SPEED_UP"):
+		hour_timer.wait_time = 0.02
+	else:
+		hour_timer.wait_time = Constants.HOUR_SPEED
 	pass # Replace with function body.

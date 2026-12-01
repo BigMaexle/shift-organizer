@@ -40,7 +40,7 @@ func _add_earlybird_impacts(
 	_trait: StaffTrait,
 ) -> void:
 	for hour in range(assignment.start_hour, assignment.get_end_hour()):
-		if hour >= 12:
+		if hour >= 14:
 			impacts.append(_make_impact(
 				assignment.staff,
 				HOURLY_PENALTY,
@@ -88,13 +88,13 @@ func _add_long_sleeper_impacts(
 	_trait: StaffTrait,
 ) -> void:
 	for hour in range(assignment.start_hour, assignment.get_end_hour()):
-		if hour < 12:
+		if hour < 10:
 			# Earlier hours have a larger penalty:
 			# 11:00 = -1, 10:00 = -2, 6:00 = -6.
 			impacts.append(_make_impact(
 				assignment.staff,
-				hour - 12,
-                "Worked before noon"
+				hour - 10,
+                "Worked in the morning"
 			))
 
 

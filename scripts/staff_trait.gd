@@ -53,9 +53,9 @@ func get_title() -> String:
 func get_description() -> String:
 	match type:
 		Type.EARLYBIRD:
-			return "Dislikes afternoon shifts. (after 12PM)"
+			return "Dislikes afternoon shifts. (after 2PM)"
 		Type.LONG_SLEEPER:
-			return "Dislikes morning shifts. (before 12PM)"
+			return "Dislikes morning shifts. (before 10AM)"
 		Type.LONER:
 			return "Prefers working alone."
 		Type.HATES_STAFF_MEMBER:

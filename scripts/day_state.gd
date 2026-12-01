@@ -59,6 +59,8 @@ func prepare_day(current_day: int) -> void:
 		if not unavailable_staff_for_day.has(staff.ID):
 			unavailable_staff_for_day.append(staff.ID)
 		var notification := Notification.new()
+		notification.is_sick = true
+		notification.staff_id = staff.ID
 		notification.content = "%s: %s" % [staff.name, NOTIFICATION_TEXTS.get_random_sickness(rng)]
 		if current_day == 4 and scripted_sick_staff == staff:
 			notification.tutorial_step_id = "day_4_sickness"

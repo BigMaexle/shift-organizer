@@ -4,11 +4,18 @@
 [ext_resource type="Script" uid="uid://dlmuwa6foudtv" path="res://scripts/staff.gd" id="1_01wu3"]
 [ext_resource type="Script" uid="uid://dsq61a2cmwg7b" path="res://scripts/staff_trait.gd" id="3_14xcl"]
 
+[sub_resource type="Resource" id="Resource_8l4n8"]
+script = ExtResource("3_14xcl")
+category = 1
+type = 7
+metadata/_custom_type_script = "uid://dsq61a2cmwg7b"
+
 [resource]
 script = ExtResource("1_01wu3")
 ID = "SARA"
 name = "Sara"
 preferred_shift_hours = 3
 hourly_salary = 3
+traits = Array[ExtResource("3_14xcl")]([SubResource("Resource_8l4n8")])
 profile_picture = ExtResource("1_0a2q3")
 metadata/_custom_type_script = "uid://dlmuwa6foudtv"

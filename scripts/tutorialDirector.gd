@@ -96,6 +96,35 @@ const FIRST_WEEK_STEPS: Array[Dictionary] = [
 		keep your staff happy, if the morale drops below 0 your
 		staff member will quit the next morning!""",
 	},
+	{
+	"id": "tutoria_complete",
+	"type": "notification",
+	"day": 8,
+	"content": """
+	Tutorial complete: 
+		
+	Congratulations, you completed your first week!
+	There is nothing much I can teach you. Try to make it until 
+	
+	Monday, Week 5
+	
+	to show you are a true roster planning genius.
+	Consider that the rent goes up every week. Its inflation, not greed
+	from the landlord. """,
+	},
+	{
+	"id": "tutoria_complete",
+	"type": "notification",
+	"day": 29,
+	"content": """
+	Game Won: 
+		
+	WOW! You did it! Thank you very much for playing!
+	
+	of course you can continue playing, but we are done here. I want
+	to get you out of here. Rent will get unfairly high. Go home! write a 
+	comment on Itch.io, read a book, or touch grass, idc. You won this game""",
+	},
 ]
 
 func is_active() -> bool:

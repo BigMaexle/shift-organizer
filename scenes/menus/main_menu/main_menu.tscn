@@ -39,7 +39,11 @@ theme_override_font_sizes/font_size = 16
 text = "WorkAround"
 
 [node name="SubTitleLabel" parent="MenuContainer/SubTitleMargin/SubTitleContainer" parent_id_path=PackedInt32Array(930520368) index="0" unique_id=1037003361]
-text = ""
+offset_bottom = 45.0
+text = "A Game made for
+GAME OFF Game Jam 2026
+
+by BM Studios"
 
 [node name="ContinueGameButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" parent_id_path=PackedInt32Array(2017477786) index="1" unique_id=1495566523]
 unique_name_in_owner = true
@@ -52,10 +56,6 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 text = "Level Select"
-
-[node name="VersionLabel" parent="VersionMargin/VersionContainer" parent_id_path=PackedInt32Array(1603969262) index="0" unique_id=793266470]
-text = "Made for the GAME OFF
-Game Jam 2026"
 
 [node name="NewGameConfirmation" parent="." index="5" unique_id=487332143 instance=ExtResource("5_627ab")]
 unique_name_in_owner = true

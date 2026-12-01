@@ -20,6 +20,8 @@ func _init(p_name: String = "", p_skill: int = 0, p_shift_hours: int = 2) -> voi
 	skill = clampi(p_skill, 0, 100)
 	preferred_shift_hours = clampi(p_shift_hours, 0, 8)
 
+
+
 func get_sick_chance(base_chance: float = Constants.BASE_SICK_CHANCE) -> float:
 	var chance := base_chance
 	for t in traits:

@@ -29,8 +29,8 @@ func set_settlement(day_balance:DayBalance) -> void:
 		var demand_level: int = block.demand
 		var hours: int = block.hours
 		var block_revenue: int = block.revenue
-		report += "[left] %d ×        %d     \n" % [hours, demand_level]
-		amounts += "[right]%d × %s $ = %s $[/right]\n" % [
+		report += "[left] %d x        %d     \n" % [hours, demand_level]
+		amounts += "[right]%d x %s $ = %s $[/right]\n" % [
 			hours ,
 			_format_money(Constants.BASE_DEMAND_BLOCK_REVENUE * demand_level),
 			_format_money(block_revenue)
@@ -60,7 +60,7 @@ func set_settlement(day_balance:DayBalance) -> void:
 				staff_name = "Staff member"
 			staff_name = staff_name.replace("[", "[lb]")
 			var shift_pay := (Constants.BASE_HOURLY_WAGE + assignment.staff.hourly_salary) * assignment.duration_hours
-			report += "• %s   (%d hrs)\n" % [
+			report += " %s   (%d hrs)\n" % [
 				staff_name,
 				assignment.duration_hours
 			]
